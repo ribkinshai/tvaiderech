@@ -177,6 +177,8 @@ body{font-size:12px}@page{size:A4;margin:8mm}}
 #up li.spd{background:color-mix(in srgb,var(--spd) 9%,transparent)}
 #up .dist{margin-inline-start:auto;font-family:Rubik,Heebo,sans-serif;font-weight:600;font-size:19px;white-space:nowrap}
 #up .ic{width:14px;height:14px;border-radius:4px;flex:none}
+#up li>span:nth-child(2){flex:1}
+@media(max-width:560px){#up li{font-size:15px;padding:10px 12px;gap:10px}#up .dist{font-size:16px}}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .ctl input{width:120px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Heebo,sans-serif;padding:0 10px;direction:ltr;text-align:center}
 .ctl button{min-width:48px}
@@ -312,9 +314,16 @@ if(!c)for(let i=0;i<4;i++){const y=top+(bot-top)*i/4;g+=`<line x1="${pl}" x2="${
 g+=curve(segs,X,Y,bot,1);
 g+=`<line x1="${pl}" x2="${pl+w}" y1="${bot}" y2="${bot}" stroke="var(--mut)"/>`;
 const vs=T.V.filter(v=>v.b>lo+1e-9&&v.a<hi-1e-9);
-vs.forEach(v=>{const x1=X(Math.max(v.a,lo)),x2=X(Math.min(v.b,hi)),xa=Math.min(x1,x2),xb=Math.max(x1,x2),wd=Math.max(3,xb-xa-2);
-g+=`<rect x="${xa+1}" y="${c?2:6}" width="${wd}" height="18" rx="9" fill="var(--spdbg)" stroke="var(--spd)" stroke-width="1.5"/>`;
-if(wd>30)g+=`<text x="${(xa+xb)/2}" y="${c?15:19}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--spd)">${v.v}</text>`});
+let sh='';
+vs.forEach(v=>{const c1=v.a<lo-1e-9,c2=v.b>hi+1e-9,x1=X(Math.max(v.a,lo)),x2=X(Math.min(v.b,hi)),xa=Math.min(x1,x2),xb=Math.max(x1,x2),wd=Math.max(3,xb-xa-2),by=c?2:4,bh=c?17:22,fs=c?10:11;
+sh+=`<rect x="${xa}" y="${by+bh}" width="${xb-xa}" height="${bot-by-bh}" fill="var(--spd)" opacity=".07"/>`;
+[[x1,c1],[x2,c2]].forEach(([x,cl])=>{if(!cl)g+=`<line x1="${x}" x2="${x}" y1="${by+bh}" y2="${bot}" stroke="var(--spd)" stroke-width="1.5" stroke-dasharray="4 3"/>`});
+g+=`<rect x="${xa+1}" y="${by}" width="${wd}" height="${bh}" rx="${bh/2}" fill="var(--spdbg)" stroke="var(--spd)" stroke-width="1.5"/>`;
+const lab=wd>=90?`${v.v} קמ"ש`:`${v.v}`,cy=by+bh/2+4;
+if(wd>26)g+=`<text x="${(xa+xb)/2}" y="${cy}" direction="rtl" unicode-bidi="embed" text-anchor="middle" font-size="${c?11:13}" font-weight="700" fill="var(--spd)">${lab}</text>`;
+if(wd>=190){const rc=x1>x2?c1:c2,lc=x1>x2?c2:c1,lr=rc?'▶':f3(x1>x2?v.ka:v.kb),ll=lc?'◀':f3(x1>x2?v.kb:v.ka);
+g+=`<text x="${xb-10}" y="${cy}" text-anchor="end" font-size="${fs}" fill="var(--spd)">${lr}</text><text x="${xa+10}" y="${cy}" text-anchor="start" font-size="${fs}" fill="var(--spd)">${ll}</text>`}});
+g=g.replace('</defs>','</defs>'+sh);
 const step=L>40?5:L>14?2:1,hm=L<=8;
 r.zones.forEach(z=>{const za=Math.max(lo,z.d0),zb=Math.min(hi,z.d0+z.t-z.f);if(zb<=za)return;
 const ka=z.f+(za-z.d0),kb=z.f+(zb-z.d0);
@@ -484,9 +493,9 @@ const segs=clip(T.F,lo,hi);if(!segs.length)return;
 const es=segs.flatMap(s=>[s.ea,s.eb]),mn=Math.min(...es),Y=e=>bot-8-(e-mn)/T.R*(bot-top-16);
 let g=HATCH('hatch3').replace('id="hatch3"','id="hatch"')+curve(segs,X,Y,bot,1);
 T.V.filter(v=>v.b>lo&&v.a<hi).forEach(v=>{const x1=X(Math.max(v.a,lo)),x2=X(Math.min(v.b,hi)),xa=Math.min(x1,x2),w=Math.abs(x1-x2);
-g+=`<rect x="${xa}" y="8" width="${Math.max(3,w)}" height="18" rx="9" fill="var(--spdbg)" stroke="var(--spd)"/>`;if(w>30)g+=`<text x="${xa+w/2}" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="var(--spd)">${v.v}</text>`});
+g=g.replace('</defs>',`</defs><rect x="${xa}" y="26" width="${w}" height="${bot-26}" fill="var(--spd)" opacity=".08"/>`);[[v.a,x1],[v.b,x2]].forEach(([e,x])=>{if(e>=lo&&e<=hi)g+=`<line x1="${x}" x2="${x}" y1="26" y2="${bot}" stroke="var(--spd)" stroke-width="1.5" stroke-dasharray="4 3"/>`});g+=`<rect x="${xa}" y="8" width="${Math.max(3,w)}" height="18" rx="9" fill="var(--spdbg)" stroke="var(--spd)"/>`;if(w>30)g+=`<text x="${xa+w/2}" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="var(--spd)">${v.v}</text>`});
 T.N.filter(n=>n.kind==='x'&&n.d>=lo&&n.d<=hi).forEach(n=>{const x=X(n.d);g+=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="${bot}" stroke="var(--bar)" opacity=".5"/><rect x="${x-6}" y="${top-12}" width="12" height="12" rx="3" fill="var(--bar)"/>`});
-T.P.filter(p=>p.d>=lo&&p.d<=hi).forEach(p=>{const x=X(p.d);g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${x}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(p.n)}</text>`});
+T.P.filter(p=>p.d>=lo&&p.d<=hi).forEach(p=>{const x=X(p.d);g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${Math.max(44,Math.min(W-44,x))}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(p.n)}</text>`});
 for(let k=1;k<=fw;k++){const x=X(d+dir*k);if(x>10)g+=`<text x="${x}" y="${bot+14}" text-anchor="middle" font-size="11" fill="var(--mut)">${k}</text>`}
 g+=`<line x1="10" x2="${W-10}" y1="${bot}" y2="${bot}" stroke="var(--mut)"/>`;
 const s=segs.find(s=>d>=s.sa-1e-9&&d<=s.sb+1e-9),e=s?eAt(s,d):mn,x=X(d);
