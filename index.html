@@ -117,6 +117,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .qo button.no{background:color-mix(in srgb,var(--bar) 15%,var(--card));border-color:var(--bar)}
 .qf{min-height:26px;margin:12px 0 4px;font-size:16px}
 .qa{display:flex;gap:8px;flex-wrap:wrap}
+.glw{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin:-2px 0 10px;font-size:13px;color:var(--mut)}
+#gl{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+#gl button{min-height:36px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-size:13px;color:var(--mut)}
+#gl button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .back{font-weight:500;background:var(--soft);border-color:var(--soft)}
 
 #ov{width:100%;height:50px;display:block;cursor:pointer;direction:ltr}
@@ -137,6 +141,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin:8px 0 4px}
 .chip{display:inline-block;font-size:12px;padding:1px 10px;border-radius:20px;background:var(--accbg);color:var(--acc)}
 .pf{width:100%;height:240px;display:block;direction:ltr}
+.via{font-size:13px;color:var(--mut);margin:2px 2px 8px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 2px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
 .facts b{display:block;color:var(--ink);font-size:19px;font-weight:600;font-family:Rubik,Heebo,sans-serif}
 .nt{list-style:none;margin:0;padding:0}
@@ -170,8 +175,7 @@ body{font-size:12px}@page{size:A4;margin:8mm}}
 <div class="top">
 <button class="back" id="back">→ חזרה</button>
 <div class="t"><h2 id="rtt"></h2><small id="rts"></small></div>
-<button id="pr1" class="pbtn">הדפסה מקוצרת</button>
-<button id="pr2">הדפסה מפורטת</button>
+<button id="pr1" class="pbtn">הדפסה</button>
 </div>
 <div class="msg" id="msg"></div>
 <svg id="ov" role="img" aria-label="המסלול כולו, לחץ כדי לעבור לקטע"></svg>
@@ -181,6 +185,7 @@ body{font-size:12px}@page{size:A4;margin:8mm}}
 <select id="ss" aria-label="בחר קטע"></select>
 <button id="nx" aria-label="קטע הבא">←</button>
 </div>
+<div class="glw"><span>אורך כל גרף</span><div id="gl" role="group" aria-label="אורך כל גרף"><button data-l="10">10 ק"מ</button><button data-l="20">20 ק"מ</button><button data-l="40">40 ק"מ</button></div></div>
 <div id="card"></div>
 <div style="height:16px"></div>
 <div class="sum" id="sum"></div>
@@ -257,6 +262,14 @@ const kmLbl=(r,d)=>{const z=r.Z(d);return f3(z.f+(d-z.d0))};
 const eAt=(s,d)=>s.e0+(d-s.a)/(s.b-s.a)*(s.e1-s.e0);
 const clip=(F,lo,hi)=>F.filter(s=>s.b>lo+1e-9&&s.a<hi-1e-9).map(s=>{const sa=Math.max(s.a,lo),sb=Math.min(s.b,hi);return{...s,sa,sb,ea:eAt(s,sa),eb:eAt(s,sb)}}).sort((x,y)=>x.a-y.a);
 
+let GL=20;try{GL=+localStorage.getItem('gradient-gl')||20}catch(e){}
+function group(P,L){
+const sec=[];let s=0;
+for(let i=1;i<P.length;i++){if(Math.abs(P[i].d-P[s].d)>=L-1e-6||i===P.length-1){sec.push({a:P[s],b:P[i],mid:P.slice(s+1,i)});s=i}}
+if(sec.length>1){const l=sec.at(-1);if(Math.abs(l.b.d-l.a.d)<L*0.35){const pv=sec[sec.length-2];sec.splice(-2,2,{a:pv.a,b:l.b,mid:[...pv.mid,pv.b,...l.mid]})}}
+return sec;
+}
+function calcR(F,sec){let R=2.4;sec.forEach(s=>{const c=clip(F,Math.min(s.a.d,s.b.d),Math.max(s.a.d,s.b.d)),es=c.flatMap(x=>[x.ea,x.eb]);if(es.length)R=Math.max(R,Math.max(...es)-Math.min(...es))});return R}
 function trip(r,o,t){
 prep(r);
 const a=r.P.find(p=>p.key===o).d,b=r.P.find(p=>p.key===t).d,dir=b>a?1:-1;
@@ -268,8 +281,8 @@ const dk=dir>0?'s':'n';
 const V=r.V.filter(v=>(v.dir==='b'||v.dir===dk)&&v.b>lo&&v.a<hi);
 const N=r.N.filter(n=>inR(n.d)&&(!n.dir||n.dir===dk));
 const G=r.G.filter(g=>g.dir===dk&&g.b>lo&&g.a<hi);
-const sec=[];for(let i=0;i<P.length-1;i++)sec.push({a:P[i],b:P[i+1]});
-let R=2.4;sec.forEach(s=>{const c=clip(F,Math.min(s.a.d,s.b.d),Math.max(s.a.d,s.b.d)),es=c.flatMap(x=>[x.ea,x.eb]);if(es.length)R=Math.max(R,Math.max(...es)-Math.min(...es))});
+const sec=group(P,GL);
+const R=calcR(F,sec);
 return{r,o,t,a,b,dir,lo,hi,len:hi-lo,P,F,V,N,G,sec,R,name:r.name,partial:r.partial};
 }
 const pos=(T,d)=>(d-T.a)*T.dir;
@@ -307,7 +320,7 @@ $('rcs').querySelectorAll('.rc').forEach(b=>b.onclick=()=>{sel=b.dataset.id;draw
 }
 
 function profile(T,sec,W,H,c){
-const r=T.r,a=sec.a.d,b=sec.b.d,L=Math.abs(b-a),lo=Math.min(a,b),hi=Math.max(a,b),pl=14,pr=14,top=c?36:50,bot=c?H-30:H-56,w=W-pl-pr;
+const r=T.r,a=sec.a.d,b=sec.b.d,L=Math.abs(b-a),lo=Math.min(a,b),hi=Math.max(a,b),pl=14,pr=14,top=c?36:50,bot=c?H-30:H-74,w=W-pl-pr;
 const X=d=>pl+w-(d-a)/(b-a)*w;
 const segs=clip(T.F,lo,hi),mn=Math.min(...segs.flatMap(s=>[s.ea,s.eb]));
 const Y=e=>bot-10-(e-mn)/T.R*(bot-top-20);
@@ -334,7 +347,17 @@ g+=`<line x1="${x}" x2="${x}" y1="${bot}" y2="${bot+(km?8:4)}" stroke="var(--mut
 if(km&&(h/10)%step===0)g+=`<text x="${x}" y="${bot+21}" text-anchor="middle" font-size="12" fill="var(--mut)">${h/10}</text>`}
 if(z.d0>lo+1e-6&&z.d0<hi-1e-6){const x=X(z.d0),nz=T.dir>0?z:r.zones[r.zones.indexOf(z)-1];
 g+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${bot}" stroke="var(--acc)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${x-5}" y="${top+30}" text-anchor="end" font-size="12" font-weight="500" fill="var(--acc)">מעבר ל${esc(nz.n)}</text>`}});
-[[a,sec.a.n,'end'],[b,sec.b.n,'start']].forEach(([d,n,an])=>{const x=X(d);g+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${bot}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${an==='end'?x-2:x+2}" y="${H-(c?4:10)}" text-anchor="${an}" font-size="${c?12:14}" font-weight="600" fill="var(--ink)">${esc(n)}</text>`});
+{const st=[sec.a,...(sec.mid||[]),sec.b],rows=[[],[]],fs=c?11:(W<560?11:13),bx=(p,j)=>{const wd=p.n.length*((j===0||j===st.length-1?fs+1:fs)*0.56)+8;return j===0?[X(p.d)-2-wd,X(p.d)-2]:[X(p.d)+2,X(p.d)+2+wd]};
+rows[0].push(bx(sec.a,0),bx(sec.b,st.length-1));
+st.forEach((p,j)=>{const x=X(p.d),end=j===0||j===st.length-1;
+g+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${bot}" stroke="${end?'var(--mut)':'var(--hat)'}" stroke-width="1.2" stroke-dasharray="${end?'3 4':'2 3'}"/>`;
+if(!end)g+=`<circle cx="${x}" cy="${bot}" r="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>`;
+const wd=p.n.length*(fs*0.56)+8;let an='middle',lx=x;
+if(j===0){an='end';lx=x-2}else if(j===st.length-1){an='start';lx=x+2}else lx=Math.max(pl+wd/2,Math.min(pl+w-wd/2,x));
+const x0=an==='end'?lx-wd:an==='start'?lx:lx-wd/2,x1=x0+wd;
+const hit=r=>rows[r].some(q=>!(x1<q[0]||x0>q[1]));let rI=end?0:!hit(0)?0:(!c&&!hit(1))?1:-1;
+if(rI<0)return;if(!end)rows[rI].push([x0,x1]);
+g+=`<text x="${lx}" y="${H-(c?4:(rI?8:28))}" text-anchor="${an}" font-size="${end?fs+1:fs}" font-weight="${end?700:500}" fill="var(--ink)">${esc(p.n)}</text>`})}
 const atEnd=d=>Math.abs(d-b)<1e-6;
 const gs=T.G.filter(q=>q.b>lo-1e-9&&q.a<hi+1e-9);
 gs.forEach(q=>{let x1=X(Math.max(q.a,lo)),x2=X(Math.min(q.b,hi));if(Math.abs(x1-x2)<10){const m=(x1+x2)/2;x1=m-5;x2=m+5}
@@ -356,7 +379,7 @@ const sum=t=>p.segs.filter(x=>x.tt[0]===t).reduce((a,x)=>a+x.sb-x.sa,0);
 const nx=p.ns.filter(n=>n.kind==='x').length;
 return `<article class="cd"><div class="ch"><div class="s"><span>מ־</span><b>${esc(s.a.n)}</b></div><div class="ln" aria-hidden="true"></div><div class="s"><span>אל</span><b>${esc(s.b.n)}</b></div></div>
 <div class="meta"><span>קטע ${i+1} מתוך ${T.sec.length}</span><span>ק"מ <span class="num">${kmLbl(r,s.a.d)}</span> עד <span class="num">${kmLbl(r,s.b.d)}</span></span><span class="chip">${esc(r.Z((s.a.d+s.b.d)/2).n)}</span></div>
-<svg class="pf" viewBox="0 0 ${W} ${H}" role="img" aria-label="פרופיל הקטע">${p.svg}</svg>
+<svg class="pf" viewBox="0 0 ${W} ${H}" role="img" aria-label="פרופיל הקטע">${p.svg}</svg>${s.mid&&s.mid.length?`<div class="via">דרך: ${s.mid.map(m=>esc(m.n)).join(' · ')}</div>`:''}
 <div class="facts"><span>אורך<b><span class="num">${L.toFixed(1)}</span> ק"מ</b></span><span>עליות<b style="color:var(--up)"><span class="num">${sum('u').toFixed(1)}</span> ק"מ</b></span><span>ירידות<b style="color:var(--dn)"><span class="num">${sum('d').toFixed(1)}</span> ק"מ</b></span><span>מחסומים<b>${nx}</b></span></div>
 ${p.ns.length?`<ul class="nt">${p.ns.map((n,j)=>`<li class="${n.kind}"><span class="nb ${n.kind}">${j+1}</span><span>${n.raw?n.txt:esc(n.txt)+` · ק"מ <span class="num">${f3(n.k)}</span>`}</span></li>`).join('')}</ul>`:''}
 <details><summary>פירוט קטעי השטח</summary>${p.segs.map(x=>{const a=T.dir>0?x.sa:x.sb,b=T.dir>0?x.sb:x.sa;return `<div class="sg"><i style="background:${x.tt==='?'?'var(--hat)':COL(x.tt)}"></i><span>${TL[x.tt]}</span><span>ק"מ <span class="num">${kmLbl(r,a)} – ${kmLbl(r,b)}</span></span></div>`}).join('')}</details></article>`;
@@ -364,7 +387,7 @@ ${p.ns.length?`<ul class="nt">${p.ns.map((n,j)=>`<li class="${n.kind}"><span cla
 
 function drawCard(){
 const W=Math.max(320,$('card').clientWidth-38)||700;
-$('card').innerHTML=cardHTML(T,cur,W,W<560?220:250);
+$('card').innerHTML=cardHTML(T,cur,W,W<560?250:280);
 $('ss').value=cur;$('pv').disabled=cur===0;$('nx').disabled=cur===T.sec.length-1;drawOv();
 }
 function drawOv(){
@@ -388,14 +411,9 @@ $('rtt').textContent=ttl();$('rts').textContent=`${T.name} · ${Math.round(T.len
 $('ss').innerHTML=T.sec.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.a.n)} ← ${esc(s.b.n)}</option>`).join('');
 cur=0;lw=0;$('qz').hidden=true;drawSum();drawCard();window.scrollTo(0,0);
 }
-function printHTML(){
-const sumOf=(p,t)=>p.segs.filter(x=>x.tt[0]===t).reduce((a,x)=>a+x.sb-x.sa,0);
-return `<div class="ph"><h2>${esc(ttl())}</h2><p>${esc(T.name)} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים</p></div>`+T.sec.map((s,i)=>{const p=profile(T,s,1000,128,1),L=Math.abs(s.b.d-s.a.d);
-return `<div class="pc"><div class="pch"><b>${i+1}. ${esc(s.a.n)} ← ${esc(s.b.n)}</b><span>ק"מ <span class="num">${kmLbl(T.r,s.a.d)}</span>–<span class="num">${kmLbl(T.r,s.b.d)}</span> · ${L.toFixed(1)} ק"מ · עליות ${sumOf(p,'u').toFixed(1)} · ירידות ${sumOf(p,'d').toFixed(1)}</span></div>
-<svg class="pp" viewBox="0 0 1000 128">${p.svg}</svg>${p.ns.length?`<div class="pcn">${p.ns.map((n,j)=>`<span><b>${j+1}</b> ${n.raw?n.txt:esc(n.txt)+` · ק"מ <span class="num">${f3(n.k)}</span>`}</span>`).join('')}</div>`:''}</div>`}).join('')}
 let prevUI=null;
 let PM='short';
-const fillPrint=()=>{if(!T)return;prevUI=document.documentElement.dataset.ui;document.documentElement.dataset.ui='day';$('pa').innerHTML=PM==='short'?shortHTML():printHTML()};
+const fillPrint=()=>{if(!T)return;prevUI=document.documentElement.dataset.ui;document.documentElement.dataset.ui='day';$('pa').innerHTML=shortHTML()};
 addEventListener('beforeprint',fillPrint);addEventListener('afterprint',()=>{if(prevUI)document.documentElement.dataset.ui=prevUI;prevUI=null});
 
 $('from').onchange=drawSel;$('to').onchange=drawSel;
@@ -413,12 +431,15 @@ async function doPrint(mode){
 PM=mode;$('msg').textContent='';
 if(DL){const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
 const html=`<!DOCTYPE html><html lang="he" dir="rtl" data-ui="day"><head><meta charset="utf-8"><title>תוואי שטח – ${esc(ttl())}</title><style>${css}
-body{background:#fff;padding:0}#pa{display:block}@media screen{body{max-width:900px;margin:auto;padding:16px}}</style></head><body>${mode==='short'?shortHTML():printHTML()}<script>onload=()=>print()<\/script></body></html>`;
-try{await DL.save({filename:'תוואי שטח - '+ttl().replace(/[^\u0590-\u05FF\w ]+/g,' ').trim()+(mode==='short'?' - מקוצר':' - מפורט')+'.html',data:new Blob([html],{type:'text/html'})});$('msg').textContent='הקובץ ירד. פתח אותו בדפדפן וחלון ההדפסה ייפתח.'}catch(e){$('msg').textContent='ההורדה לא הושלמה.'}
+body{background:#fff;padding:0}#pa{display:block}@media screen{body{max-width:900px;margin:auto;padding:16px}}</style></head><body>${shortHTML()}<script>onload=()=>print()<\/script></body></html>`;
+try{await DL.save({filename:'תוואי שטח - '+ttl().replace(/[^\u0590-\u05FF\w ]+/g,' ').trim()+'.html',data:new Blob([html],{type:'text/html'})});$('msg').textContent='הקובץ ירד. פתח אותו בדפדפן וחלון ההדפסה ייפתח.'}catch(e){$('msg').textContent='ההורדה לא הושלמה.'}
 return}
 fillPrint();try{window.print()}catch(e){$('msg').textContent='ההדפסה לא נפתחה. נסה מתפריט הדפדפן.'}
 setTimeout(()=>{if(prevUI){document.documentElement.dataset.ui=prevUI;prevUI=null}},800)}
-$('pr1').onclick=()=>doPrint('short');$('pr2').onclick=()=>doPrint('full');
+$('pr1').onclick=()=>doPrint('short');
+const syncGL=()=>document.querySelectorAll('#gl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===GL));syncGL();
+document.querySelectorAll('#gl button').forEach(b=>b.onclick=()=>{const keep=T?T.sec[cur].a.d:null;GL=+b.dataset.l;try{localStorage.setItem('gradient-gl',GL)}catch(e){}
+syncGL();if(!T)return;T.sec=group(T.P,GL);T.R=calcR(T.F,T.sec);$('ss').innerHTML=T.sec.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.a.n)} ← ${esc(s.b.n)}</option>`).join('');cur=keep==null?0:secOf(keep);drawCard()});
 
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('card').clientWidth;if(w!==lw&&T&&$('rt').style.display!=='none'){lw=w;drawCard()}});ro.observe($('card'));
 
