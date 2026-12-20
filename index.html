@@ -349,7 +349,7 @@ let fig='',tag='<span class="tag">נתונים בדרך</span>';
 if(x.ready){const tr=trip(ROUTES.find(r=>r.id===x.id),o,t),W=600,H=56,segs=clip(tr.F,tr.lo,tr.hi),es=segs.flatMap(s=>[s.ea,s.eb]),mn=Math.min(...es),mx=Math.max(...es);
 const X=d=>W-pos(tr,d)/tr.len*W,Y=e=>H-4-(e-mn)/((mx-mn)||1)*(H-10);
 fig=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${fix(HATCH('hatch')+curve(segs,X,Y,H,0))}</svg>`;
-tag=`<span class="tag">${Math.round(tr.len)} ק"מ · ${tr.sec.length} קטעים · ${tr.N.filter(n=>n.kind==='x').length} מחסומים</span>`+(tr.partial&&tr.F.some(f=>f.tt==='?'&&f.b-f.a>5)?` <span class="tag" style="color:var(--bar)">נתוני שטח חלקיים</span>`:'')}
+tag=`<span class="tag">${Math.round(tr.len)} ק"מ · ${tr.sec.length} קטעים · ${tr.N.filter(n=>n.kind==='x').length} מחסומים</span>`+(tr.partial&&tr.F.some(f=>f.tt==='?'&&f.b-f.a>5)?` <span class="tag" style="color:var(--bar)">נתוני תוואי חלקיים</span>`:'')}
 return `<button class="rc" data-id="${x.id}" aria-pressed="${x.id===sel}" ${x.ready?'':'disabled'}><b>${esc(x.name)}</b><small>${x.via.map(esc).join(' ← ')}</small>${fig}${tag}</button>`}).join('');
 $('rcs').querySelectorAll('.rc').forEach(b=>b.onclick=()=>{sel=b.dataset.id;drawSel()});
 }
@@ -417,7 +417,7 @@ return `<article class="cd"><div class="ch"><div class="s"><span>מ־</span><b>$
 <svg class="pf" viewBox="0 0 ${W} ${H}" role="img" aria-label="פרופיל הקטע">${p.svg}</svg>${p.segs.some(x=>x.ap)?`<div class="via">≈ חלק מגבולות העליות והירידות בגרף הזה משוערים</div>`:''}${s.mid&&s.mid.length?`<div class="via">דרך: ${s.mid.map(m=>esc(m.n)).join(' · ')}</div>`:''}
 <div class="facts"><span>אורך<b><span class="num">${L.toFixed(1)}</span> ק"מ</b></span><span>עליות<b style="color:var(--up)"><span class="num">${sum('u').toFixed(1)}</span> ק"מ</b></span><span>ירידות<b style="color:var(--dn)"><span class="num">${sum('d').toFixed(1)}</span> ק"מ</b></span><span>מחסומים<b>${nx}</b></span></div>
 ${p.ns.length?`<ul class="nt">${p.ns.map((n,j)=>`<li class="${n.kind}"><span class="nb ${n.kind}">${j+1}</span><span>${n.raw?n.txt:esc(n.txt)+` · ק"מ <span class="num">${f3(n.k)}</span>`}</span></li>`).join('')}</ul>`:''}
-<details><summary>פירוט קטעי השטח</summary>${p.segs.map(x=>{const a=T.dir>0?x.sa:x.sb,b=T.dir>0?x.sb:x.sa;return `<div class="sg"><i style="background:${x.tt==='?'?'var(--hat)':COL(x.tt)}"></i><span>${TL[x.tt]}${x.ap?' <small style="color:var(--mut)">(גבול משוער)</small>':''}</span><span>ק"מ <span class="num">${kmLbl(r,a)} – ${kmLbl(r,b)}</span></span></div>`}).join('')}</details></article>`;
+<details><summary>פירוט קטעי הדרך</summary>${p.segs.map(x=>{const a=T.dir>0?x.sa:x.sb,b=T.dir>0?x.sb:x.sa;return `<div class="sg"><i style="background:${x.tt==='?'?'var(--hat)':COL(x.tt)}"></i><span>${TL[x.tt]}${x.ap?' <small style="color:var(--mut)">(גבול משוער)</small>':''}</span><span>ק"מ <span class="num">${kmLbl(r,a)} – ${kmLbl(r,b)}</span></span></div>`}).join('')}</details></article>`;
 }
 
 function drawCard(){
@@ -501,7 +501,7 @@ S.na.filter(x=>x.L>0.5).slice(0,2).forEach(x=>items.push({c:'var(--hat)',t:'אי
 items.sort((a,b)=>pos(T,a.d)-pos(T,b.d));
 $('sum').innerHTML=`<div class="sg5"><div>אורך<b class="num">${Math.round(T.len)} ק"מ</b></div><div>עליות<b style="color:var(--up)">${tot(S.up)} ק"מ</b></div><div>ירידות<b style="color:var(--dn)">${tot(S.dn)} ק"מ</b></div><div>מחסומים<b>${S.bars.length}</b></div><div>קטעים<b>${T.sec.length}</b></div></div>
 ${T.partial?`<p style="margin:12px 0 0;font-size:14px;color:var(--bar)">${esc(T.partial)}.</p>`:''}
-<button class="qzb" id="qzb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span><b>בחן את עצמך</b><small>שאלות קצרות על תוואי השטח במסלול</small></span><i aria-hidden="true">←</i></button>`;
+<button class="qzb" id="qzb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span><b>בחן את עצמך</b><small>שאלות קצרות על תוואי הדרך במסלול</small></span><i aria-hidden="true">←</i></button>`;
 
 $('qzb').onclick=()=>{const q=$('qz');q.hidden=!q.hidden;if(!q.hidden){QZ={n:0,ok:0};track('quiz-start','התחילו בחן את עצמך');newQ();q.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 }
@@ -513,7 +513,7 @@ function newQ(){
 const S=stats(),tr=S.segs.filter(x=>'udf'.includes(x.tt[0])&&x.L>=0.3&&!x.ap);
 let q;
 if(Math.random()<0.65||!S.spd.length){const x=rnd(tr),i=secOf((x.sa+x.sb)/2),sc=T.sec[i];
-q={i,txt:`בקטע <b>${esc(sc.a.n)} ← ${esc(sc.b.n)}</b>, ${kmR(x.sa,x.sb)}: מה תוואי השטח?`,opts:['עלייה','ירידה','מישור'],ans:TL[x.tt[0]]}}
+q={i,txt:`בקטע <b>${esc(sc.a.n)} ← ${esc(sc.b.n)}</b>, ${kmR(x.sa,x.sb)}: מה תוואי הדרך?`,opts:['עלייה','ירידה','מישור'],ans:TL[x.tt[0]]}}
 else{const inZ=Math.random()<0.7;let d,ans;
 if(inZ){const v=rnd(S.spd),a=Math.max(v.a,T.lo),b=Math.min(v.b,T.hi);d=a+(b-a)*(0.2+Math.random()*0.6);ans=`${Math.min(...T.V.filter(w=>d>=w.a&&d<=w.b).map(w=>w.v))} קמ"ש`}
 else{for(let t=0;t<30;t++){d=T.lo+Math.random()*T.len;if(!T.V.some(w=>d>=w.a&&d<=w.b))break}ans='אין הגבלה מתחת ל־80'}
