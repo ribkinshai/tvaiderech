@@ -33,13 +33,17 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .mark{width:40px;height:40px;border-radius:12px;background:var(--accbg);display:grid;place-items:center;flex:none}
 .bar0 h1{font-size:clamp(22px,4vw,28px);line-height:1.1}
 .bar0 p{margin:0;font-size:14px;color:var(--mut)}
-#th{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:14px;padding:0 12px}
+.ext{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--accbg);color:var(--acc);font-size:14px;font-weight:500;text-decoration:none}
+.ext:hover{filter:brightness(.97)}.ext i{font-style:normal}
+@media(max-width:560px){.ext span,#tht{display:none}.ext{padding:0 12px}}
+#th{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 12px}
 .rail{height:12px;margin-bottom:22px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 16px)}
 </style>
 <div class="wrap">
 <div class="bar0">
 <div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"><path d="M2 18c4-1 6-8 10-8s6 5 10 4"/><path d="M2 21h20" stroke-dasharray="2 3"/></svg></div>
 <div><h1>תוואי שטח</h1><p>עליות, ירידות, מחסומים והגבלות מהירות</p></div>
+<a class="ext" href="https://max-load-mate.lovable.app/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M6 18V9l6-4 6 4v9M10 18v-5h4v5"/></svg><span>חישוב עומס מקסימלי</span><i aria-hidden="true">↗</i></a>
 <button id="th" aria-label="החלף מצב תצוגה"><svg id="thi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg><span id="tht"></span></button>
 </div>
 <div class="rail" aria-hidden="true"></div>
@@ -78,7 +82,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 <p class="sub">מסלולים</p>
 <div class="rcs" id="rcs"></div>
 <div id="err"></div>
-<div class="gos"><button class="go" id="go">הצג מסלול</button><button class="drive sm" id="go2"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg><span><b>ישר למצב נסיעה</b></span></button></div>
+<button class="go" id="go">הצג מסלול</button>
 <div class="lgd"><span><i class="dot" style="background:var(--up)"></i>עלייה</span><span><i class="dot" style="background:var(--dn)"></i>ירידה</span><span><i class="dot" style="background:var(--fl)"></i>מישור</span><span><i class="dot" style="background:var(--hat)"></i>אין נתון</span></div>
 </section>
 
@@ -88,13 +92,33 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .top .t{flex:1 1 240px}
 .top h2{font-size:clamp(22px,4vw,30px);line-height:1.15}
 .top small{color:var(--mut);font-size:14px}
+.pbtn{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:500}.pbtn:hover{filter:brightness(1.15);border-color:var(--ink)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sum h3{font-size:17px;margin:14px 0 6px}
+.sg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sg5 div{font-size:13px;color:var(--mut)}.sg5 b{display:block;font:600 21px Rubik,Heebo,sans-serif;color:var(--ink)}
+@media(max-width:560px){.sg5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.key{list-style:none;margin:0;padding:0}
+.key li button{width:100%;display:flex;align-items:center;gap:10px;text-align:start;min-height:46px;padding:6px 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;font-size:15px}
+.key li button:hover{background:var(--soft)}
+.key .tg{flex:none;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px}
+.key .go-i{margin-inline-start:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.key li button>span:nth-child(2){flex:1}.nw{white-space:nowrap}
+@media(max-width:560px){.key .go-i{display:none}.key li button{font-size:14px}}
+.qzb{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;min-height:62px;padding:8px 18px;border:0;border-radius:16px;background:var(--acc);color:var(--card);text-align:start}
+.qzb b{display:block;font:700 19px Rubik,Heebo,sans-serif}.qzb small{display:block;font-size:13px;opacity:.85}.qzb span{flex:1}.qzb i{font-style:normal;font-size:22px}
+.qzb:hover{filter:brightness(1.07)}
+.qz{background:var(--card);border:2px solid var(--acc);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.qz .qh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.qz p.q{font-size:19px;font-weight:500;margin:10px 0 14px;line-height:1.45}
+.qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.qo button{min-height:54px;font-size:17px;font-weight:500}
+.qo button.ok{background:color-mix(in srgb,var(--acc) 18%,var(--card));border-color:var(--acc)}
+.qo button.no{background:color-mix(in srgb,var(--bar) 15%,var(--card));border-color:var(--bar)}
+.qf{min-height:26px;margin:12px 0 4px;font-size:16px}
+.qa{display:flex;gap:8px;flex-wrap:wrap}
 .back{font-weight:500;background:var(--soft);border-color:var(--soft)}
-.drive{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;margin:0 0 16px;padding:10px 20px;border:0;border-radius:18px;background:var(--acc);color:var(--card);text-align:start;box-shadow:0 6px 18px -8px var(--acc)}
-.drive:hover{filter:brightness(1.07)}
-.drive span{flex:1}.drive b{display:block;font:700 21px Rubik,Heebo,sans-serif}.drive small{display:block;font-size:14px;opacity:.85}
-.drive i{font-style:normal;font-size:24px;font-weight:700}
-.drive.sm{width:auto;min-height:54px;margin:4px 0 0;padding:0 22px;box-shadow:none}.drive.sm b{font-size:18px}
-.gos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
 #ov{width:100%;height:50px;display:block;cursor:pointer;direction:ltr}
 .ovl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:2px 2px 14px}
 .nav{display:flex;gap:8px;align-items:center;margin-bottom:12px}
@@ -123,27 +147,34 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 details{border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:42px;display:flex;align-items:center}
 .sg{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:14px}
 .sg i{width:10px;height:10px;border-radius:50%;flex:none}.sg span:nth-child(2){flex:1}
-.foot{font-size:13px;color:var(--mut);margin:16px 2px 40px}
+.cr{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 20px;direction:ltr}
 .msg{font-size:14px;color:var(--mut);min-height:0}
 @media(max-width:560px){.pf{height:210px}.cd{padding:14px 12px 8px}}
 #pa{display:none}
+.sr{break-inside:avoid;page-break-inside:avoid;margin:0 0 2.5mm}
+.srh{display:flex;justify-content:space-between;font-size:10.5px;color:#444;margin-bottom:1px}
+.ptb{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:3mm;break-inside:avoid}
+.ptb h3{font-size:13px;margin:0 0 2px}
+.ptb table{width:100%;border-collapse:collapse;font-size:10.5px}.ptb td{padding:1.5px 3px;border-bottom:1px solid #ddd}
+.psum{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;margin:2px 0 4px}
 .ph h2{font-size:18px;margin:0}.ph p{margin:0 0 6px;font-size:12px;color:#555}
 .pc{break-inside:avoid;page-break-inside:avoid;padding:5px 0 6px;border-bottom:1px solid #ccc}
 .pch{display:flex;justify-content:space-between;gap:10px;font-size:12px}.pch span{color:#444}
 .pp{width:100%;height:auto;display:block;direction:ltr}
 .pcn{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:10.5px;color:#333}.pcn b{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:#eee;font-size:9.5px}
-@media print{.wrap>.bar0,.rail,#sel,#rt,#dv{display:none!important}#pa{display:block!important}body{background:#fff}
+@media print{.wrap>.bar0,.rail,#sel,#rt,.cr{display:none!important}#pa{display:block!important}body{background:#fff}
 body{font-size:12px}@page{size:A4;margin:8mm}}
 </style>
 <section id="rt">
 <div class="top">
 <button class="back" id="back">→ חזרה</button>
 <div class="t"><h2 id="rtt"></h2><small id="rts"></small></div>
-<button id="pr">הדפסה</button>
-<button id="dl" style="display:none">הורד להדפסה</button>
+<button id="pr1" class="pbtn">הדפסה מקוצרת</button>
+<button id="pr2">הדפסה מפורטת</button>
 </div>
 <div class="msg" id="msg"></div>
-<button class="drive" id="drv"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg><span><b>מצב נסיעה</b><small>מיקום חי, הגבלות ומה מגיע בהמשך</small></span><i aria-hidden="true">←</i></button>
+<div class="sum" id="sum"></div>
+<div class="qz" id="qz" hidden></div>
 <svg id="ov" role="img" aria-label="המסלול כולו, לחץ כדי לעבור לקטע"></svg>
 <div class="ovl"><span id="ovs"></span><span id="ove"></span></div>
 <div class="nav">
@@ -152,56 +183,10 @@ body{font-size:12px}@page{size:A4;margin:8mm}}
 <button id="nx" aria-label="קטע הבא">←</button>
 </div>
 <div id="card"></div>
-<p class="foot">הפרופיל סכמטי: הוא מראה כיוון ואורך, לא גובה אמיתי. עליות, ירידות ומחסומים מדף "תוואי שטח חיפה מזרח – אשדוד דרך איילון כולל מחסומים". הגבלות מהירות לרכבות משא מספר המסלולים והשלוחות, פרק 2.6, רק מתחת ל־80 קמ"ש.</p>
-</section>
-<style>
-#dv{display:none}
-.dtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.dtop h2{flex:1 1 200px;font-size:20px}
-#gst{font-size:13px;padding:4px 12px;border-radius:20px;background:var(--soft);color:var(--mut)}
-#gst.ok{background:var(--accbg);color:var(--acc)}#gst.bad{color:var(--bar)}
-.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
-.now small{display:block;font-size:14px;color:var(--mut)}
-#nowT{font-family:Rubik,Heebo,sans-serif;font-weight:700;font-size:clamp(40px,10vw,64px);line-height:1}
-#nowR{font-size:clamp(20px,4.5vw,26px);font-weight:500;margin-top:6px}
-#nowK{font-size:15px;color:var(--mut);margin-top:4px}
-.sgn{display:flex;flex-direction:column;align-items:center;gap:6px}
-#lim{width:84px;height:84px;border-radius:50%;border:8px solid #d33a2c;background:#fff;color:#111;display:grid;place-items:center;font:700 30px Rubik,Heebo,sans-serif}
-#lim.off{border-color:var(--line);background:transparent;color:var(--mut);font-size:13px;font-weight:500}
-#gsp{font-size:14px;color:var(--mut)}
-#la{width:100%;height:204px;display:block;direction:ltr;background:var(--card);border:1px solid var(--line);border-radius:20px;margin:12px 0}
-#up{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-#up li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:17px}
-#up li:first-child{border-top:0}
-#up li.hot{background:color-mix(in srgb,var(--bar) 9%,transparent)}
-#up li.spd{background:color-mix(in srgb,var(--spd) 9%,transparent)}
-#up .dist{margin-inline-start:auto;font-family:Rubik,Heebo,sans-serif;font-weight:600;font-size:19px;white-space:nowrap}
-#up .ic{width:14px;height:14px;border-radius:4px;flex:none}
-#up li>span:nth-child(2){flex:1}
-@media(max-width:560px){#up li{font-size:15px;padding:10px 12px;gap:10px}#up .dist{font-size:16px}}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.ctl input{width:120px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Heebo,sans-serif;padding:0 10px;direction:ltr;text-align:center}
-.ctl button{min-width:48px}
-</style>
-<section id="dv">
-<div class="dtop"><button class="back" id="dback">→ חזרה לכרטיסים</button><h2 id="dtt"></h2><span id="gst">מחפש מיקום…</span></div>
-<div class="now">
-<div><small>עכשיו</small><div id="nowT">—</div><div id="nowR"></div><div id="nowK"></div></div>
-<div class="sgn"><div id="lim" class="off">אין הגבלה</div><div id="gsp"></div></div>
-</div>
-<svg id="la" role="img" aria-label="התוואי בקילומטרים הקרובים"></svg>
-<ul id="up"></ul>
-<div class="ctl">
-<button id="mb" aria-label="אחורה 100 מטר">−100 מ'</button>
-<input id="kmi" inputmode="decimal" aria-label="קילומטר נוכחי" placeholder="ק&quot;מ">
-<button id="kmg">קבע ק"מ</button>
-<button id="pb" aria-label="קדימה 100 מטר">+100 מ'</button>
-<button id="sim">הדגמה ▶</button>
-<button id="gps">GPS</button>
-</div>
 </section>
 <div id="pa"></div>
 </main>
+<footer class="cr">©SR</footer>
 <script>
 {
 const ROUTES=[
@@ -216,8 +201,6 @@ speed:[[0,1.65,50,'b','A'],[1.65,3.35,60,'b','A'],[92.8,93.5,40,'b','A'],[93.75,
 {id:'coast',name:'דרך קו החוף וראש העין דרום',via:['קו החוף','צומת תל ברוך','ראש העין דרום','לוד','רחובות'],ready:false}
 ];
 
-/* Approximate station coordinates [lat, lon]. Stations without an entry are placed by km between their neighbours. */
-const COORD={'חיפה מזרח (מגרש חיפה)':[32.8105,35.0010],'חיפה מרכז':[32.8222,34.9968],'בת גלים':[32.8306,34.9824],'חוף הכרמל':[32.7937,34.9571],'עתלית':[32.6930,34.9405],'בנימינה':[32.5083,34.9432],'קיסריה – פרדס חנה':[32.4849,34.9541],'חדרה מערב':[32.4382,34.8991],'נתניה':[32.3197,34.8698],'נתניה ספיר':[32.2792,34.8655],'בית יהושע':[32.2623,34.8600],'הרצלייה':[32.1578,34.8169],'ת"א אוניברסיטה':[32.1036,34.8047],'ת"א סבידור':[32.0836,34.7923],'ת"א השלום':[32.0733,34.7932],'ת"א ההגנה':[32.0541,34.7844],'כפר חב"ד':[31.9897,34.8538],'לוד גני אביב':[31.9672,34.8795],'לוד':[31.9449,34.8753],'באר יעקב':[31.9385,34.8362],'רחובות':[31.9091,34.8069],'יבנה מזרח':[31.8613,34.7439],'פלשת':[31.8300,34.7060],'אשדוד מיון':[31.8150,34.6560]};
 const TL={u:'עלייה',u1:'עלייה מתונה',u2:'עלייה חזקה',d:'ירידה',d1:'ירידה מתונה',d2:'ירידה חזקה',f:'מישור','?':'אין נתון'};
 const SL={u:1,u1:.6,u2:1.6,d:-1,d1:-.6,d2:-1.6,f:0,'?':0};
 const FLIP={u:'d',u1:'d1',u2:'d2',d:'u',d1:'u1',d2:'u2',f:'f','?':'?'};
@@ -381,7 +364,7 @@ T=trip(ROUTES.find(r=>r.id===sel),o,t);T.name=routesFor(o,t).find(x=>x.id===sel)
 $('sel').style.display='none';$('rt').style.display='block';
 $('rtt').textContent=ttl();$('rts').textContent=`${T.name} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים`;
 $('ss').innerHTML=T.sec.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.a.n)} ← ${esc(s.b.n)}</option>`).join('');
-cur=0;lw=0;drawCard();window.scrollTo(0,0);
+cur=0;lw=0;$('qz').hidden=true;drawSum();drawCard();window.scrollTo(0,0);
 }
 function printHTML(){
 const sumOf=(p,t)=>p.segs.filter(x=>x.tt[0]===t).reduce((a,x)=>a+x.sb-x.sa,0);
@@ -389,12 +372,13 @@ return `<div class="ph"><h2>${esc(ttl())}</h2><p>${esc(T.name)} · ${Math.round(
 return `<div class="pc"><div class="pch"><b>${i+1}. ${esc(s.a.n)} ← ${esc(s.b.n)}</b><span>ק"מ <span class="num">${kmLbl(T.r,s.a.d)}</span>–<span class="num">${kmLbl(T.r,s.b.d)}</span> · ${L.toFixed(1)} ק"מ · עליות ${sumOf(p,'u').toFixed(1)} · ירידות ${sumOf(p,'d').toFixed(1)}</span></div>
 <svg class="pp" viewBox="0 0 1000 128">${p.svg}</svg>${p.ns.length?`<div class="pcn">${p.ns.map((n,j)=>`<span><b>${j+1}</b> ${n.raw?n.txt:esc(n.txt)+` · ק"מ <span class="num">${f3(n.k)}</span>`}</span>`).join('')}</div>`:''}</div>`}).join('')}
 let prevUI=null;
-const fillPrint=()=>{if(!T)return;prevUI=document.documentElement.dataset.ui;document.documentElement.dataset.ui='day';$('pa').innerHTML=printHTML()};
+let PM='short';
+const fillPrint=()=>{if(!T)return;prevUI=document.documentElement.dataset.ui;document.documentElement.dataset.ui='day';$('pa').innerHTML=PM==='short'?shortHTML():printHTML()};
 addEventListener('beforeprint',fillPrint);addEventListener('afterprint',()=>{if(prevUI)document.documentElement.dataset.ui=prevUI;prevUI=null});
 
 $('from').onchange=drawSel;$('to').onchange=drawSel;
 $('sw').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;drawSel()};
-$('go').onclick=openRoute;$('go2').onclick=()=>{openRoute();if(T&&$('rt').style.display==='block')openDrive()};
+$('go').onclick=openRoute;
 $('back').onclick=()=>{$('rt').style.display='none';$('sel').style.display='block';drawSel()};
 $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
 $('ss').onchange=e=>go(+e.target.value);
@@ -402,114 +386,99 @@ $('ov').onclick=e=>{const W=$('ov').clientWidth,p=(1-e.offsetX/W)*T.len;const i=
 addEventListener('keydown',e=>{if(!T||$('rt').style.display==='none'||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
 let tx=null;$('card').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 $('card').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx>0?1:-1));tx=null});
-$('pr').onclick=()=>{fillPrint();
-try{window.print();$('msg').textContent=''}catch(e){$('msg').textContent='ההדפסה חסומה בתצוגה הזו. השתמש בכפתור "הורד להדפסה" ופתח את הקובץ בדפדפן.'}
-setTimeout(()=>{if(prevUI){document.documentElement.dataset.ui=prevUI;prevUI=null}if(!$('msg').textContent)$('msg').textContent='אם חלון ההדפסה לא נפתח, השתמש בכפתור "הורד להדפסה".'},800)};
-
-let DL=null;
-(async()=>{try{DL=await window.claude?.use?.('downloads');if(DL)$('dl').style.display=''}catch(e){}})();
-$('dl').onclick=async()=>{
-const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+let DL=null;(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){}})();
+async function doPrint(mode){
+PM=mode;$('msg').textContent='';
+if(DL){const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
 const html=`<!DOCTYPE html><html lang="he" dir="rtl" data-ui="day"><head><meta charset="utf-8"><title>תוואי שטח – ${esc(ttl())}</title><style>${css}
-body{background:#fff;padding:0}#pa{display:block}</style></head><body>${printHTML()}<script>onload=()=>print()<\/script></body></html>`;
-try{await DL.save({filename:'תוואי שטח - '+ttl().replace(/[^\u0590-\u05FF\w ]+/g,' ').trim()+'.html',data:new Blob([html],{type:'text/html'})});$('msg').textContent='הקובץ ירד. פתח אותו בדפדפן וההדפסה תיפתח.'}catch(e){$('msg').textContent='ההורדה לא הושלמה.'}
-};
+body{background:#fff;padding:0}#pa{display:block}@media screen{body{max-width:900px;margin:auto;padding:16px}}</style></head><body>${mode==='short'?shortHTML():printHTML()}<script>onload=()=>print()<\/script></body></html>`;
+try{await DL.save({filename:'תוואי שטח - '+ttl().replace(/[^\u0590-\u05FF\w ]+/g,' ').trim()+(mode==='short'?' - מקוצר':' - מפורט')+'.html',data:new Blob([html],{type:'text/html'})});$('msg').textContent='הקובץ ירד. פתח אותו בדפדפן וחלון ההדפסה ייפתח.'}catch(e){$('msg').textContent='ההורדה לא הושלמה.'}
+return}
+fillPrint();try{window.print()}catch(e){$('msg').textContent='ההדפסה לא נפתחה. נסה מתפריט הדפדפן.'}
+setTimeout(()=>{if(prevUI){document.documentElement.dataset.ui=prevUI;prevUI=null}},800)}
+$('pr1').onclick=()=>doPrint('short');$('pr2').onclick=()=>doPrint('full');
 
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('card').clientWidth;if(w!==lw&&T&&$('rt').style.display!=='none'){lw=w;drawCard()}});ro.observe($('card'));
 
-/* ---------- drive mode ---------- */
-const DV={d:null,src:'',watch:null,sim:null,last:0,fix:null,lock:null};
-const fmtD=x=>x<1?`${Math.max(50,Math.round(x*1000/50)*50)} מ'`:`${x.toFixed(1)} ק"מ`;
-function coords(T){
-const P=T.r.P.map(p=>({d:p.d,n:p.n,c:COORD[p.n]||null}));
-P.forEach((p,i)=>{if(p.c)return;let a=i-1,b=i+1;while(a>=0&&!COORD[P[a].n])a--;while(b<P.length&&!COORD[P[b].n])b++;
-if(a>=0&&b<P.length){const A=COORD[P[a].n],B=COORD[P[b].n],f=(p.d-P[a].d)/(P[b].d-P[a].d);p.c=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]}});
-return P.filter(p=>p.c&&p.d>=T.lo-1e-6&&p.d<=T.hi+1e-6);
+
+/* ---------- route summary ---------- */
+const secOf=d=>{const p=pos(T,d);const i=T.sec.findIndex(s=>p>=pos(T,s.a.d)-1e-9&&p<=pos(T,s.b.d)+1e-9);return i<0?0:i};
+const kmR=(a,b)=>`<span class="nw">ק"מ <span class="num">${kmLbl(T.r,T.dir>0?a:b)}</span>–<span class="num">${kmLbl(T.r,T.dir>0?b:a)}</span></span>`;
+function stats(){
+const segs=clip(T.F,T.lo,T.hi).map(x=>({...x,L:x.sb-x.sa}));
+const k=t=>segs.filter(x=>x.tt[0]===t);
+return{segs,up:k('u'),dn:k('d'),na:k('?'),bars:T.N.filter(n=>n.kind==='x').sort((a,b)=>pos(T,a.d)-pos(T,b.d)),
+spd:[...T.V].sort((a,b)=>pos(T,T.dir>0?a.a:a.b)-pos(T,T.dir>0?b.a:b.b))};
 }
-function locate(lat,lon){
-const P=coords(T),k=Math.cos(lat*Math.PI/180)*111320,M=c=>[(c[1]-lon)*k,(c[0]-lat)*110540];
-let best={off:1e12,d:null};
-for(let i=0;i<P.length-1;i++){const[a0,a1]=M(P[i].c),[b0,b1]=M(P[i+1].c),vx=b0-a0,vy=b1-a1,L2=vx*vx+vy*vy||1;
-const t=Math.max(0,Math.min(1,-(a0*vx+a1*vy)/L2)),x=a0+t*vx,y=a1+t*vy,off=Math.hypot(x,y);
-if(off<best.off)best={off,d:P[i].d+t*(P[i+1].d-P[i].d)}}
-return best;
+function drawSum(){
+const S=stats(),tot=a=>a.reduce((x,y)=>x+y.L,0).toFixed(1);
+const items=[];
+[...S.up].sort((a,b)=>b.L-a.L).slice(0,3).forEach(x=>items.push({c:'var(--up)',t:'עלייה ארוכה',x:`${x.L.toFixed(1)} ק"מ · ${kmR(x.sa,x.sb)}`,d:T.dir>0?x.sa:x.sb}));
+[...S.dn].sort((a,b)=>b.L-a.L).slice(0,2).forEach(x=>items.push({c:'var(--dn)',t:'ירידה ארוכה',x:`${x.L.toFixed(1)} ק"מ · ${kmR(x.sa,x.sb)}`,d:T.dir>0?x.sa:x.sb}));
+[...S.spd].filter(v=>v.v<=40).sort((a,b)=>a.v-b.v).slice(0,3).forEach(v=>items.push({c:'var(--spd)',t:`${v.v} קמ"ש`,x:`הגבלה קבועה · ${kmR(Math.max(v.a,T.lo),Math.min(v.b,T.hi))}`,d:T.dir>0?Math.max(v.a,T.lo):Math.min(v.b,T.hi)}));
+S.na.filter(x=>x.L>0.5).slice(0,2).forEach(x=>items.push({c:'var(--hat)',t:'אין נתון',x:`${kmR(x.sa,x.sb)}`,d:T.dir>0?x.sa:x.sb}));
+items.sort((a,b)=>pos(T,a.d)-pos(T,b.d));
+$('sum').innerHTML=`<div class="sg5"><div>אורך<b class="num">${Math.round(T.len)} ק"מ</b></div><div>עליות<b style="color:var(--up)">${tot(S.up)} ק"מ</b></div><div>ירידות<b style="color:var(--dn)">${tot(S.dn)} ק"מ</b></div><div>מחסומים<b>${S.bars.length}</b></div><div>הגבלות קבועות<b>${S.spd.length}</b></div></div>
+<h3>לשים לב במסלול</h3><ul class="key">${items.map((it,i)=>`<li><button data-d="${it.d}"><span class="tg" style="background:color-mix(in srgb,${it.c} 18%,transparent);color:${it.c}">${it.t}</span><span>${it.x}</span><span class="go-i">${esc(T.sec[secOf(it.d)].a.n)} ←</span></button></li>`).join('')}</ul>
+<button class="qzb" id="qzb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span><b>בחן את עצמך</b><small>שאלות קצרות על השטח וההגבלות במסלול</small></span><i aria-hidden="true">←</i></button>`;
+$('sum').querySelectorAll('.key button').forEach(b=>b.onclick=()=>{go(secOf(+b.dataset.d));$('card').scrollIntoView({behavior:'smooth',block:'start'})});
+$('qzb').onclick=()=>{const q=$('qz');q.hidden=!q.hidden;if(!q.hidden){QZ={n:0,ok:0};newQ();q.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 }
-const setSt=(t,c)=>{$('gst').textContent=t;$('gst').className=c||''};
-function onFix(p){
-DV.fix=p.coords;const L=locate(p.coords.latitude,p.coords.longitude);
-if(L.off>1500){setSt(`מחוץ למסלול · ${(L.off/1000).toFixed(1)} ק"מ מהקו`,'bad');return}
-if(DV.sim)stopSim();
-DV.d=L.d;DV.src='gps';setSt(`GPS פעיל · דיוק ${Math.round(p.coords.accuracy)} מ'`,'ok');
-const v=p.coords.speed;$('gsp').textContent=v!=null&&v>=0?`${Math.round(v*3.6)} קמ"ש`:'';
-const now=Date.now();if(now-DV.last>800){DV.last=now;renderDrive()}
+
+/* ---------- self-test ---------- */
+let QZ={n:0,ok:0},QC=null;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function newQ(){
+const S=stats(),tr=S.segs.filter(x=>'udf'.includes(x.tt[0])&&x.L>=0.3);
+let q;
+if(Math.random()<0.65||!S.spd.length){const x=rnd(tr),i=secOf((x.sa+x.sb)/2),sc=T.sec[i];
+q={i,txt:`בקטע <b>${esc(sc.a.n)} ← ${esc(sc.b.n)}</b>, ${kmR(x.sa,x.sb)}: מה תוואי השטח?`,opts:['עלייה','ירידה','מישור'],ans:TL[x.tt[0]]}}
+else{const inZ=Math.random()<0.7;let d,ans;
+if(inZ){const v=rnd(S.spd),a=Math.max(v.a,T.lo),b=Math.min(v.b,T.hi);d=a+(b-a)*(0.2+Math.random()*0.6);ans=`${Math.min(...T.V.filter(w=>d>=w.a&&d<=w.b).map(w=>w.v))} קמ"ש`}
+else{for(let t=0;t<30;t++){d=T.lo+Math.random()*T.len;if(!T.V.some(w=>d>=w.a&&d<=w.b))break}ans='אין הגבלה מתחת ל־80'}
+const i=secOf(d),sc=T.sec[i],pool=['20 קמ"ש','30 קמ"ש','40 קמ"ש','50 קמ"ש','60 קמ"ש'].filter(o=>o!==ans).sort(()=>Math.random()-.5).slice(0,ans.startsWith('אין')?3:2);
+const opts=[ans,...pool];if(!ans.startsWith('אין'))opts.push('אין הגבלה מתחת ל־80');
+q={i,txt:`מה הגבלת המהירות הקבועה ב<b>ק"מ <span class="num">${kmLbl(T.r,d)}</span></b> (${esc(sc.a.n)} ← ${esc(sc.b.n)})?`,opts:opts.sort((a,b)=>(parseInt(a)||99)-(parseInt(b)||99)),ans}}
+QC=q;
+$('qz').innerHTML=`<div class="qh"><b style="color:var(--acc)">בחן את עצמך</b><span>${QZ.n?`${QZ.ok} נכונות מתוך ${QZ.n}`:'שאלה ראשונה'}</span></div><p class="q">${q.txt}</p>
+<div class="qo">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="qf" id="qf"></div>
+<div class="qa"><button id="qn" class="pbtn">שאלה הבאה</button><button id="qs">הצג בכרטיס</button><button class="back" id="qx">סגור</button></div>`;
+$('qz').querySelectorAll('.qo button').forEach(b=>b.onclick=()=>{if(QC.done)return;QC.done=1;QZ.n++;const ok=b.dataset.o===QC.ans;if(ok)QZ.ok++;
+b.classList.add(ok?'ok':'no');$('qz').querySelectorAll('.qo button').forEach(x=>{if(x.dataset.o===QC.ans)x.classList.add('ok')});
+$('qf').innerHTML=ok?'<b style="color:var(--acc)">נכון!</b>':`<b style="color:var(--bar)">לא בדיוק.</b> התשובה: ${esc(QC.ans)}`;
+$('qz').querySelector('.qh span').textContent=`${QZ.ok} נכונות מתוך ${QZ.n}`});
+$('qn').onclick=newQ;$('qs').onclick=()=>{go(QC.i);$('card').scrollIntoView({behavior:'smooth',block:'start'})};$('qx').onclick=()=>{$('qz').hidden=true};
 }
-function startGPS(){
-if(!navigator.geolocation){setSt('אין GPS במכשיר הזה. אפשר לקבוע ק"מ ידנית.','bad');return}
-try{if(DV.watch!=null)navigator.geolocation.clearWatch(DV.watch);
-DV.watch=navigator.geolocation.watchPosition(onFix,e=>{setSt(e.code===1?'המיקום חסום כאן. קבע ק"מ ידנית או הפעל הדגמה.':'אין קליטת GPS כרגע','bad')},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
-setSt('מחפש מיקום…')}catch(e){setSt('המיקום חסום כאן. קבע ק"מ ידנית או הפעל הדגמה.','bad')}
-}
-function stopSim(){clearInterval(DV.sim);DV.sim=null;$('sim').textContent='הדגמה ▶'}
-function setD(d,src){DV.d=Math.max(T.lo,Math.min(T.hi,d));DV.src=src;renderDrive()}
-function openDrive(){
-$('rt').style.display='none';$('dv').style.display='block';$('dtt').textContent=ttl();
-if(DV.d==null||DV.d<T.lo||DV.d>T.hi)DV.d=T.a;
-startGPS();renderDrive();window.scrollTo(0,0);
-try{navigator.wakeLock?.request('screen').then(l=>DV.lock=l).catch(()=>{})}catch(e){}
-}
-function closeDrive(){
-if(DV.watch!=null){try{navigator.geolocation.clearWatch(DV.watch)}catch(e){}DV.watch=null}
-stopSim();try{DV.lock?.release()}catch(e){}DV.lock=null;
-$('dv').style.display='none';$('rt').style.display='block';
-const i=T.sec.findIndex(s=>pos(T,DV.d)>=pos(T,s.a.d)-1e-9&&pos(T,DV.d)<=pos(T,s.b.d)+1e-9);go(i>=0?i:cur);
-}
-function renderDrive(){
-if(!T||DV.d==null)return;
-const d=DV.d,r=T.r,dir=T.dir,ahead=x=>(x-d)*dir;
-const seg=T.F.find(s=>d>=s.a-1e-9&&d<=s.b+1e-9)||T.F[0];
-const end=dir>0?Math.min(seg.b,T.hi):Math.max(seg.a,T.lo);
-$('nowT').textContent=TL[seg.tt];$('nowT').style.color=seg.tt==='?'?'var(--mut)':COL(seg.tt);
-$('nowR').textContent=`עוד ${fmtD(Math.abs(end-d))}`;
-$('nowK').innerHTML=`ק"מ <span class="num">${kmLbl(r,d)}</span> · ${esc(r.Z(d).n)}${DV.src==='manual'?' · ידני':DV.src==='sim'?' · הדגמה':''}`;
-const lim=T.V.filter(v=>d>=v.a-1e-9&&d<=v.b+1e-9).map(v=>v.v);
-const li=$('lim');if(lim.length){li.className='';li.textContent=Math.min(...lim)}else{li.className='off';li.textContent='אין הגבלה'}
-const ev=[];
-const order=[...T.F].sort((x,y)=>dir*(x.a-y.a));
-order.forEach(s=>{const st=dir>0?s.a:s.b,a=ahead(st);if(a>0.001&&a<=15)ev.push({a,ic:s.tt==='?'?'var(--hat)':COL(s.tt),t:`מתחיל${s.tt[0]==='u'||s.tt[0]==='d'?'ה':''} ${TL[s.tt]}`})});
-T.N.forEach(n=>{const a=ahead(n.d);if(a>-0.02&&a<=15)ev.push({a:Math.max(0,a),ic:n.kind==='x'?'var(--bar)':'var(--mut)',t:esc(n.txt),hot:n.kind==='x',cls:n.kind==='x'?'hot':''})});
-T.V.forEach(v=>{const st=dir>0?v.a:v.b,a=ahead(st);if(a>0.001&&a<=15)ev.push({a,ic:'var(--spd)',t:`הגבלת מהירות ${v.v} קמ"ש`,hot:1,cls:'spd'})});
-T.P.slice(1).forEach(p=>{const a=ahead(p.d);if(a>0.001&&a<=15)ev.push({a,ic:'var(--ink)',t:`תחנה: ${esc(p.n)}`})});
-ev.sort((x,y)=>x.a-y.a);
-const terr=ev.filter(e=>e.t.startsWith('מתחיל')).slice(0,2),oth=ev.filter(e=>!e.t.startsWith('מתחיל')).slice(0,5);
-const list=[...terr,...oth].sort((x,y)=>x.a-y.a);
-$('up').innerHTML=list.length?list.map(e=>`<li class="${e.cls||''}"><i class="ic" style="background:${e.ic}"></i><span${e.hot?' style="font-weight:600"':''}>${e.t}</span><span class="dist">בעוד ${fmtD(e.a)}</span></li>`).join(''):'<li>אין אירועים ב־15 הק"מ הקרובים</li>';
-drawLA(d);
-}
-function drawLA(d){
-const sv=$('la'),W=sv.clientWidth||600,H=204,dir=T.dir,back=0.8,fw=7;
-const a=d-dir*back,b=d+dir*fw,lo=Math.max(T.lo,Math.min(a,b)),hi=Math.min(T.hi,Math.max(a,b));
-const X=x=>W-14-((x-a)*dir)/(back+fw)*(W-28),top=40,bot=H-40;
-const segs=clip(T.F,lo,hi);if(!segs.length)return;
-const es=segs.flatMap(s=>[s.ea,s.eb]),mn=Math.min(...es),Y=e=>bot-8-(e-mn)/T.R*(bot-top-16);
-let g=HATCH('hatch3').replace('id="hatch3"','id="hatch"')+curve(segs,X,Y,bot,1);
+
+/* ---------- short print: whole route as strips ---------- */
+function shortHTML(){
+const S=stats(),r=T.r,rowLen=Math.max(10,Math.ceil(T.len/7/5)*5),rows=Math.ceil(T.len/rowLen-1e-6);
+const bars=S.bars,bnum=new Map(bars.map((n,i)=>[n,i+1]));
+const tot=a=>a.reduce((x,y)=>x+y.L,0).toFixed(1);
+let h=`<div class="ph"><h2>${esc(ttl())}</h2><p>${esc(T.name)} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים</p></div>
+<div class="psum"><span>עליות <b>${tot(S.up)} ק"מ</b></span><span>ירידות <b>${tot(S.dn)} ק"מ</b></span><span>מחסומים <b>${bars.length}</b></span><span>הגבלות קבועות <b>${S.spd.length}</b></span>
+<span><i class="dot" style="background:#d06a51;width:9px;height:9px"></i> עלייה</span><span><i class="dot" style="background:#4b7fbf;width:9px;height:9px"></i> ירידה</span><span><i class="dot" style="background:#c4beb2;width:9px;height:9px"></i> מישור</span></div>`;
+for(let k=0;k<rows;k++){
+const a=T.a+T.dir*k*rowLen,b=T.a+T.dir*Math.min(T.len,(k+1)*rowLen),lo=Math.min(a,b),hi=Math.max(a,b);
+const W=1000,H=118,pl=10,X=d=>W-pl-((d-a)*T.dir)/rowLen*(W-2*pl),top=30,bot=H-36;
+const segs=clip(T.F,lo,hi),mn=Math.min(...segs.flatMap(x=>[x.ea,x.eb])),Y=e=>bot-5-(e-mn)/T.R*(bot-top-10);
+let g=HATCH('hatch');
 T.V.filter(v=>v.b>lo&&v.a<hi).forEach(v=>{const x1=X(Math.max(v.a,lo)),x2=X(Math.min(v.b,hi)),xa=Math.min(x1,x2),w=Math.abs(x1-x2);
-g=g.replace('</defs>',`</defs><rect x="${xa}" y="26" width="${w}" height="${bot-26}" fill="var(--spd)" opacity=".08"/>`);[[v.a,x1],[v.b,x2]].forEach(([e,x])=>{if(e>=lo&&e<=hi)g+=`<line x1="${x}" x2="${x}" y1="26" y2="${bot}" stroke="var(--spd)" stroke-width="1.5" stroke-dasharray="4 3"/>`});g+=`<rect x="${xa}" y="8" width="${Math.max(3,w)}" height="18" rx="9" fill="var(--spdbg)" stroke="var(--spd)"/>`;if(w>30)g+=`<text x="${xa+w/2}" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="var(--spd)">${v.v}</text>`});
-T.N.filter(n=>n.kind==='x'&&n.d>=lo&&n.d<=hi).forEach(n=>{const x=X(n.d);g+=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="${bot}" stroke="var(--bar)" opacity=".5"/><rect x="${x-6}" y="${top-12}" width="12" height="12" rx="3" fill="var(--bar)"/>`});
-T.P.filter(p=>p.d>=lo&&p.d<=hi).forEach(p=>{const x=X(p.d);g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${Math.max(44,Math.min(W-44,x))}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(p.n)}</text>`});
-for(let k=1;k<=fw;k++){const x=X(d+dir*k);if(x>10)g+=`<text x="${x}" y="${bot+14}" text-anchor="middle" font-size="11" fill="var(--mut)">${k}</text>`}
-g+=`<line x1="10" x2="${W-10}" y1="${bot}" y2="${bot}" stroke="var(--mut)"/>`;
-const s=segs.find(s=>d>=s.sa-1e-9&&d<=s.sb+1e-9),e=s?eAt(s,d):mn,x=X(d);
-g+=`<line x1="${x}" x2="${x}" y1="${top-10}" y2="${bot}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${Y(e)}" r="9" fill="var(--ink)"/><circle cx="${x}" cy="${Y(e)}" r="4" fill="var(--card)"/>`;
-sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=fix(g);
+g+=`<rect x="${xa}" y="19" width="${w}" height="${bot-19}" fill="var(--spd)" opacity=".08"/><rect x="${xa}" y="3" width="${Math.max(2,w)}" height="15" rx="7" fill="var(--spdbg)" stroke="var(--spd)"/>`;
+if(w>18)g+=`<text x="${xa+w/2}" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="var(--spd)">${v.v}</text>`;
+[[v.a,x1],[v.b,x2]].forEach(([e,x])=>{if(e>lo&&e<hi)g+=`<line x1="${x}" x2="${x}" y1="18" y2="${bot}" stroke="var(--spd)" stroke-dasharray="3 3"/>`})});
+g+=curve(segs,X,Y,bot,0);
+g+=`<line x1="${X(lo)}" x2="${X(hi)}" y1="${bot}" y2="${bot}" stroke="#666"/>`;
+r.zones.forEach(z=>{const za=Math.max(lo,z.d0),zb=Math.min(hi,z.d0+z.t-z.f);if(zb<=za)return;
+for(let km=Math.ceil(z.f+(za-z.d0)-1e-6);km<=Math.floor(z.f+(zb-z.d0)+1e-6);km++){const x=X(z.d0+km-z.f);g+=`<line x1="${x}" x2="${x}" y1="${bot}" y2="${bot+(km%5?4:7)}" stroke="#666"/>`;if(km%5===0)g+=`<text x="${x}" y="${bot+16}" text-anchor="middle" font-size="9.5" fill="#555">${km}</text>`}
+if(z.d0>lo+1e-6&&z.d0<hi-1e-6){const x=X(z.d0);g+=`<line x1="${x}" x2="${x}" y1="20" y2="${bot}" stroke="var(--acc)" stroke-width="1.3" stroke-dasharray="5 3"/>`}});
+T.P.filter(p=>p.d>=lo-1e-6&&p.d<=hi+1e-6).forEach((p,j)=>{const x=X(p.d);g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="#888" stroke-dasharray="2 3"/><text x="${Math.max(30,Math.min(W-30,x))}" y="${j%2?H-2:H-12}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">${esc(p.n)}</text>`});
+bars.filter(n=>n.d>=lo&&n.d<=hi).forEach(n=>{const x=X(n.d);g+=`<rect x="${x-7}" y="${top-8}" width="14" height="13" rx="3" fill="var(--bar)"/><text x="${x}" y="${top+2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${bnum.get(n)}</text>`});
+h+=`<div class="sr"><div class="srh"><b>שורה ${k+1}</b><span>ק"מ מצטבר ${k*rowLen}–${Math.min(Math.round(T.len),(k+1)*rowLen)}</span></div><svg class="pp" viewBox="0 0 ${W} ${H}">${fix(g)}</svg></div>`}
+h+=`<div class="ptb"><div><h3>מחסומים</h3><table>${bars.map((n,i)=>`<tr><td><b>${i+1}</b></td><td>${esc(n.txt)}</td><td class="num">${f3(n.k)}</td></tr>`).join('')||'<tr><td>אין</td></tr>'}</table></div>
+<div><h3>הגבלות מהירות קבועות (מתחת ל־80)</h3><table>${S.spd.map(v=>`<tr><td><b>${v.v}</b> קמ"ש</td><td>ק"מ <span class="num">${f3(T.dir>0?v.ka:v.kb)}</span> עד <span class="num">${f3(T.dir>0?v.kb:v.ka)}</span></td></tr>`).join('')||'<tr><td>אין</td></tr>'}</table></div></div>`;
+return h;
 }
-const kmToD=k=>{const r=T.r;for(const z of r.zones){if(k>=z.f-1e-9&&k<=z.t+1e-9){const d=z.d0+(k-z.f);if(d>=T.lo-1e-6&&d<=T.hi+1e-6)return d}}return null};
-$('drv').onclick=openDrive;$('dback').onclick=closeDrive;
-$('pb').onclick=()=>setD(DV.d+T.dir*0.1,'manual');$('mb').onclick=()=>setD(DV.d-T.dir*0.1,'manual');
-$('kmg').onclick=()=>{const k=parseFloat(($('kmi').value||'').replace(',','.')),d=isNaN(k)?null:kmToD(k);if(d==null){setSt('הק"מ לא נמצא במסלול הזה','bad');return}setD(d,'manual')};
-$('kmi').onkeydown=e=>{if(e.key==='Enter')$('kmg').click()};
-$('sim').onclick=()=>{if(DV.sim){stopSim();return}$('sim').textContent='עצור ■';setSt('הדגמה מואצת','');DV.sim=setInterval(()=>{const n=DV.d+T.dir*0.05;if((n-T.b)*T.dir>=0){setD(T.b,'sim');stopSim();return}setD(n,'sim')},500)};
-$('gps').onclick=startGPS;
-const ro2=new ResizeObserver(()=>{if($('dv').style.display==='block'&&DV.d!=null)drawLA(DV.d)});ro2.observe($('la'));
 
 drawSel();
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
