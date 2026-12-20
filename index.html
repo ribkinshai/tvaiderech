@@ -38,6 +38,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .ext:hover{filter:brightness(.97)}.ext i{font-style:normal}
 @media(max-width:560px){#tht{display:none}.bar0{flex-wrap:wrap}#th{margin-inline-start:auto}.ext{order:5;width:100%;margin:4px 0 0;min-height:52px;padding:0 16px;font-size:15px;font-weight:600;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.ext span{flex:1}.ext svg{width:22px;height:22px}}
 #th{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 12px}
+.disc{display:flex;align-items:center;gap:10px;margin:-10px 0 20px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gr) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gr) 45%,transparent);font-size:14px;line-height:1.45}
+.disc svg{flex:none;color:var(--gr)}
 .rail{height:12px;margin-bottom:22px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 16px)}
 </style>
 <div class="wrap">
@@ -48,6 +50,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 <button id="th" aria-label="החלף מצב תצוגה"><svg id="thi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg><span id="tht"></span></button>
 </div>
 <div class="rail" aria-hidden="true"></div>
+<div class="disc" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>המערכת משמשת אך ורק לעזר.</b> יש להסתמך על ספר המסלולים והשלוחות.</span></div>
 </div>
 
 <main class="wrap">
@@ -207,7 +210,7 @@ notes:[[2.5,'x','מחסום אבו יוסף'],[2.8,'x','מחסום דולפין'
 rg:[[16.25,16.325,0.68,'s','A','חיפה – ת"א ההגנה'],[17.45,18.017,0.90,'n','A','ת"א ההגנה – חיפה'],[8.975,9,0.40,'s','B','ת"א ההגנה – צומת גנות'],[17.425,17.675,0.89,'s','B','צומת גנות – לוד'],[127.8,128.15,0.94,'s','C','לוד – פלשת'],[116.15,116.5,1.10,'n','C','פלשת – לוד'],[1.05,1.175,0.88,'s','D','פלשת – אשדוד מיון'],[5.258,5.4,1.10,'n','D','אשדוד מיון – פלשת']],
 speed:[],
 },
-{id:'east',name:'דרך המסילה המזרחית',via:['קו החוף','צומת רמז','חדרה מזרח','ראש העין דרום','לוד','רחובות','מסילה 31'],ready:true,partial:'אין עדיין נתוני עליות וירידות מצומת רמז עד ראש העין דרום',
+{id:'east',name:'דרך המסילה המזרחית',via:['קו החוף','צומת רמז','חדרה מזרח','ראש העין דרום','לוד','רחובות','מסילה 31'],ready:true,partial:'אין עדיין נתוני עליות וירידות מחדרה מזרח עד ראש העין דרום',
 zones:[{id:'A',n:'קו החוף',f:0,t:45.788},{id:'E',n:'המסילה המזרחית',f:45.788,t:130.851},{id:'D',n:'מסילה 31',f:0,t:6.74}],
 auto:k=>k<=45.788?'A':'E',segs:[],
 st:[['חיפה מזרח (מגרש חיפה)',0.212,,'H'],['חיפה מרכז',1.422],['בת גלים',3.153],['חוף הכרמל',9.314],['החותרים',14.06],['עתלית',20.514],['דור',28.361],['זכרון יעקב',34.62],['בנימינה',41.134],['קיסריה – פרדס חנה',44.335],['צומת רמז',45.788],['חדרה מזרח',49.3],['אחיטוב',58.349],['טייבה',70.378],['טירה – כוכב יאיר',75.868],['אייל',77.78],['כפר סבא מזרח',80.45],['צומת חמד',86.55],['ראש העין צפון',89.528],['ראש העין דרום',91.351],['תעופה דרום',107.33],['לוד',110.6,,'L'],['באר יעקב',115.912],['רחובות',119.787],['צומת יבנה צפון',123.108],['צומת יבנה מזרח',126.619],['יבנה מזרח',127.982],['פיצול למסילה 31',130.584],['פלשת',0.926,'D'],['אשדוד מיון',6.74,'D','A']],
@@ -231,11 +234,13 @@ rg:[[16.25,16.325,0.68,'s','A','חיפה – ת"א ההגנה'],[17.45,18.017,0.
 ];
 
 
-/* Shai, 20.12.26. A 4th value of 1 marks a boundary set from a signal whose exact km is not yet known. */
-const RHS_LOD=[[91.351,99,'u'],[99,103,'d'],[103,107,'f'],[107,108.3,'u',1],[108.3,109.3,'f',1],[109.3,110.234,'d',1]];
-const TB_RHS=[[0.213,2.4,'d',1],[2.4,5.6,'f',1],[5.6,12.092,'u'],[12.092,12.8,'d',1],[12.8,13.561,'u',1]];
+/* Shai, 20.12.26. Signal km from the station diagrams in the route book (Bnei Brak 2.437, Rosh HaAyin South 13.105, Lod 109.367). A 4th value of 1 marks a boundary whose exact km is not yet known. */
+/* Remez junction to Hadera East: descent from the Remez early signal (coast km 44.4) to Hadera East entry signal A1 (48.180); station flat to exit signal D1 (50.198). */
+const REMEZ_HDZ=[[45.788,48.18,'d'],[48.18,50.198,'f']];
+const RHS_LOD=[[91.351,99,'u'],[99,103,'d'],[103,107,'f'],[107,108.3,'u',1],[108.3,109.367,'f',1],[109.367,110.234,'d1']];
+const TB_RHS=[[0.213,1.617,'u'],[1.617,2.437,'d1'],[2.437,5.6,'f',1],[5.6,12.092,'u'],[12.092,13.105,'d1'],[13.105,13.561,'u']];
 {const ay=ROUTES[0],ea=ROUTES[1],co=ROUTES[2],south=ay.segs.filter(x=>x[0]>=109&&x[1]>110.6).map(x=>[Math.max(x[0],110.6),x[1],x[2]]);
-ea.segs=[...ay.segs.filter(x=>x[0]<45.788).map(x=>[x[0],Math.min(x[1],45.788),x[2]]),...RHS_LOD,...south];
+ea.segs=[...ay.segs.filter(x=>x[0]<45.788).map(x=>[x[0],Math.min(x[1],45.788),x[2]]),...REMEZ_HDZ,...RHS_LOD,...south];
 co.segs=[...ay.segs.filter(x=>x[0]<88.572).map(x=>[x[0],Math.min(x[1],88.572),x[2]]),...TB_RHS.map(x=>[x[0],x[1],x[2],x[3],'T']),...RHS_LOD,...south];}
 const TL={u:'עלייה',u1:'עלייה מתונה',u2:'עלייה חזקה',d:'ירידה',d1:'ירידה מתונה',d2:'ירידה חזקה',f:'מישור','?':'אין נתון'};
 const SL={u:1,u1:.6,u2:1.6,d:-1,d1:-.6,d2:-1.6,f:0,'?':0};
@@ -514,7 +519,7 @@ function shortHTML(){
 const S=stats(),r=T.r,rowLen=Math.max(10,Math.ceil(T.len/7/5)*5),rows=Math.ceil(T.len/rowLen-1e-6);
 const bars=S.bars,bnum=new Map(bars.map((n,i)=>[n,i+1]));
 const tot=a=>a.reduce((x,y)=>x+y.L,0).toFixed(1);
-let h=`<div class="ph"><h2>${esc(ttl())}</h2><p>${esc(T.name)} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים</p></div>
+let h=`<div class="ph"><h2>${esc(ttl())}</h2><p>${esc(T.name)} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים · <b>המערכת משמשת אך ורק לעזר. יש להסתמך על ספר המסלולים והשלוחות.</b></p></div>
 <div class="psum"><span>עליות <b>${tot(S.up)} ק"מ</b></span><span>ירידות <b>${tot(S.dn)} ק"מ</b></span><span>מחסומים <b>${bars.length}</b></span>
 <span><i class="dot" style="background:#d06a51;width:9px;height:9px"></i> עלייה</span><span><i class="dot" style="background:#4b7fbf;width:9px;height:9px"></i> ירידה</span><span><i class="dot" style="background:#c4beb2;width:9px;height:9px"></i> מישור</span></div>`;
 for(let k=0;k<rows;k++){
