@@ -262,7 +262,7 @@ const CAP=1.2;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const f3=n=>(Math.round(n*1000)/1000).toFixed(3);
-let T=null,cur=0,sel='ayalon';
+let T=null,cur=0,sel='east';
 const track=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
 
 const TK='gradient-ui';let mode='auto';try{mode=localStorage.getItem(TK)||'auto'}catch(e){}
@@ -295,7 +295,7 @@ const clip=(F,lo,hi)=>F.filter(s=>s.b>lo+1e-9&&s.a<hi-1e-9).map(s=>{const sa=Mat
 const NARROW=()=>innerWidth<600;let GL=NARROW()?10:20;try{GL=+localStorage.getItem('gradient-gl2')||GL}catch(e){}
 function group(P,L){
 const sec=[];let s=0;
-for(let i=1;i<P.length;i++){if(Math.abs(P[i].d-P[s].d)>=L-1e-6||i-s-1>=(NARROW()?2:4)||i===P.length-1){sec.push({a:P[s],b:P[i],mid:P.slice(s+1,i)});s=i}}
+for(let i=1;i<P.length;i++){if(Math.abs(P[i].d-P[s].d)>=L-1e-6||i-s-1>=({10:2,20:4,40:8}[L]||4)||i===P.length-1){sec.push({a:P[s],b:P[i],mid:P.slice(s+1,i)});s=i}}
 if(sec.length>1){const l=sec.at(-1);if(Math.abs(l.b.d-l.a.d)<L*0.35){const pv=sec[sec.length-2];sec.splice(-2,2,{a:pv.a,b:l.b,mid:[...pv.mid,pv.b,...l.mid]})}}
 return sec;
 }
@@ -319,7 +319,7 @@ const pos=(T,d)=>(d-T.a)*T.dir;
 
 function routesFor(o,t){
 if(o==='N'||t==='N'){if(o==='H'||t==='H'){const r=ROUTES.find(x=>x.id==='naaman');return[{id:r.id,name:r.name,via:o==='H'?r.via:[...r.via].reverse(),ready:true}]}return[]}
-const main=ROUTES.filter(r=>r.id!=='naaman');
+const ORD=['east','coast','ayalon'],main=ROUTES.filter(r=>r.id!=='naaman').sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const lodAsh=(o==='L'&&t==='A')||(o==='A'&&t==='L');
 if(lodAsh){const v=['לוד','באר יעקב','רחובות','יבנה','מסילה 31'];return[{id:'ayalon',name:'דרך רחובות',via:o==='A'?[...v].reverse():v,ready:true}]}
 const cut=v=>(o==='L'||t==='L')?v.slice(0,v.indexOf('לוד')+1):v;
