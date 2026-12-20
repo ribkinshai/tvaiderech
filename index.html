@@ -83,9 +83,9 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 <section id="sel">
 <h2>לאן נוסעים?</h2>
 <div class="pick">
-<div><label for="from">מוצא</label><select id="from"><option value="H">מגרש חיפה</option><option value="A">אשדוד מיון</option><option value="L">לוד</option></select></div>
+<div><label for="from">מוצא</label><select id="from"><option value="H">מגרש חיפה</option><option value="A">אשדוד מיון</option><option value="L">לוד</option><option value="N">נעמן</option></select></div>
 <button id="sw" aria-label="החלף בין מוצא ליעד"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
-<div><label for="to">יעד</label><select id="to"><option value="A">אשדוד מיון</option><option value="H">חיפה</option><option value="L">לוד</option></select></div>
+<div><label for="to">יעד</label><select id="to"><option value="A">אשדוד מיון</option><option value="H">מגרש חיפה</option><option value="L">לוד</option><option value="N">נעמן</option></select></div>
 </div>
 <p class="sub">מסלולים</p>
 <div class="rcs" id="rcs"></div>
@@ -235,7 +235,13 @@ notes:[[2.5,'x','מחסום אבו יוסף'],[2.8,'x','מחסום בת גלים
 [111.8,'x','מחסום לוד / באר יעקב'],[117.1,'x','מחסום באר יעקב / רחובות'],[127.8,'x','מחסום יבנה צפון / יבנה מזרח'],[0.6,'x','מחסום פלשת / אשדוד יובל','D'],[3.5,'x','מחסום אשדוד יובל, מוגן ברדאר','D']],
 speed:[],
 rg:[[16.25,16.325,0.68,'s','A','חיפה – ת"א ההגנה'],[17.45,18.017,0.90,'n','A','ת"א ההגנה – חיפה'],[12.95,13.226,0.76,'s','T','צומת תל ברוך – ראש העין דרום'],[1.4,1.575,0.97,'n','T','ראש העין דרום – צומת תל ברוך'],[92.275,92.4,1.07,'s','E','ראש העין דרום – לוד'],[100.864,101.184,0.89,'n','E','לוד – ראש העין דרום'],[127.8,128.15,0.94,'s','E','לוד – פלשת'],[116.15,116.5,1.10,'n','E','פלשת – לוד'],[1.05,1.175,0.88,'s','D','פלשת – אשדוד מיון'],[5.258,5.4,1.10,'n','D','אשדוד מיון – פלשת']]},
-];
+{id:'naaman',name:'שלוחת נעמן',via:['צומת זבולון','מרכזית המפרץ','קריית חיים','קריית מוצקין','נעמן'],ready:true,
+zones:[{id:'N',n:'נהרייה – חיפה מזרח',f:0.212,t:16.493}],auto:k=>'N',
+/* Shai, 20.12.26: climb to Kiryat Motzkin, flat after Motzkin, another climb around the Naaman early signal. Naaman entry signal A1 15.601 (station diagram); early signal 1 km before it (14.601); flat from the entry signal into the station. */
+segs:[[0.212,9.194,'u'],[9.194,14.601,'f'],[14.601,15.601,'u'],[15.601,16.493,'f']],
+st:[['חיפה מזרח (מגרש חיפה)',0.212,,'H'],['צומת זבולון',2.089],['מרכזית המפרץ',3.753],['חוצות המפרץ',6.274],['קריית חיים',8.172],['קריית מוצקין',9.194],['נעמן',16.493,,'N']],
+notes:[[5.338,'x','מחסום הולכי רגל, רח\' משה דיין (מפגש 40)'],[7.105,'x','מחסום הולכי רגל, רח\' חלוצי התעשייה (מפגש 42)'],[13.393,'x','מחסום, דרך פנימית במפעל רפא"ל (מפגש 48)']],
+speed:[],rg:[]}];
 
 
 /* Shai, 20.12.26. Signal km from the station diagrams in the route book (Bnei Brak 2.437, Rosh HaAyin South 13.105, Lod 109.367). A 4th value of 1 marks a boundary whose exact km is not yet known. */
@@ -251,7 +257,7 @@ const SL={u:1,u1:.6,u2:1.6,d:-1,d1:-.6,d2:-1.6,f:0,'?':0};
 const FLIP={u:'d',u1:'d1',u2:'d2',d:'u',d1:'u1',d2:'u2',f:'f','?':'?'};
 const COL=t=>({u:'var(--up)',u1:'var(--up)',u2:'var(--up)',d:'var(--dn)',d1:'var(--dn)',d2:'var(--dn)',f:'var(--fl)'})[t]||'url(#hatch)';
 const fix=g=>g.replace(/ (fill|stroke)="((?:var|url)\([^)]*\))"/g,' style="$1:$2"');
-const PLACE={H:'מגרש חיפה',A:'אשדוד מיון',L:'לוד'};
+const PLACE={H:'מגרש חיפה',A:'אשדוד מיון',L:'לוד',N:'נעמן'};
 const CAP=1.2;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -312,10 +318,12 @@ return{r,o,t,a,b,dir,lo,hi,len:hi-lo,P,F,V,N,G,sec,R,name:r.name,partial:r.parti
 const pos=(T,d)=>(d-T.a)*T.dir;
 
 function routesFor(o,t){
+if(o==='N'||t==='N'){if(o==='H'||t==='H'){const r=ROUTES.find(x=>x.id==='naaman');return[{id:r.id,name:r.name,via:o==='H'?r.via:[...r.via].reverse(),ready:true}]}return[]}
+const main=ROUTES.filter(r=>r.id!=='naaman');
 const lodAsh=(o==='L'&&t==='A')||(o==='A'&&t==='L');
 if(lodAsh){const v=['לוד','באר יעקב','רחובות','יבנה','מסילה 31'];return[{id:'ayalon',name:'דרך רחובות',via:o==='A'?[...v].reverse():v,ready:true}]}
 const cut=v=>(o==='L'||t==='L')?v.slice(0,v.indexOf('לוד')+1):v;
-return ROUTES.map(r=>({id:r.id,name:r.name,via:o==='H'?cut(r.via):[...cut(r.via)].reverse(),ready:r.ready}));
+return main.map(r=>({id:r.id,name:r.name,via:o==='H'?cut(r.via):[...cut(r.via)].reverse(),ready:r.ready}));
 }
 
 function curve(segs,X,Y,bot,label){
@@ -332,7 +340,8 @@ function drawSel(){
 const o=$('from').value,t=$('to').value;
 if(o===t){$('rcs').innerHTML='';$('err').textContent='בחר יעד שונה מהמוצא.';return}
 $('err').textContent='';
-const list=routesFor(o,t);if(!list.some(x=>x.id===sel&&x.ready))sel=list.find(x=>x.ready).id;
+const list=routesFor(o,t);if(!list.length){$('rcs').innerHTML='';$('err').textContent=`עדיין אין מסלול מוגדר בין ${PLACE[o]} ל${PLACE[t]}. לנעמן יש מסלול רק ממגרש חיפה ואליו.`;return}
+if(!list.some(x=>x.id===sel&&x.ready))sel=list.find(x=>x.ready).id;
 $('rcs').innerHTML=list.map(x=>{
 let fig='',tag='<span class="tag">נתונים בדרך</span>';
 if(x.ready){const tr=trip(ROUTES.find(r=>r.id===x.id),o,t),W=600,H=56,segs=clip(tr.F,tr.lo,tr.hi),es=segs.flatMap(s=>[s.ea,s.eb]),mn=Math.min(...es),mx=Math.max(...es);
@@ -428,7 +437,7 @@ function go(i){cur=Math.max(0,Math.min(T.sec.length-1,i));drawCard()}
 const ttl=()=>`${PLACE[T.o]} ← ${T.t==='H'?'מגרש חיפה':PLACE[T.t]}`;
 
 function openRoute(){
-const o=$('from').value,t=$('to').value;if(o===t){$('err').textContent='בחר יעד שונה מהמוצא.';return}
+const o=$('from').value,t=$('to').value;if(o===t){$('err').textContent='בחר יעד שונה מהמוצא.';return}if(!routesFor(o,t).length)return;
 T=trip(ROUTES.find(r=>r.id===sel),o,t);T.name=routesFor(o,t).find(x=>x.id===sel).name;
 $('sel').style.display='none';$('rt').style.display='block';
 $('rtt').textContent=ttl();$('rts').textContent=`${T.name} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים`;
@@ -440,7 +449,8 @@ let PM='short';
 const fillPrint=()=>{if(!T)return;prevUI=document.documentElement.dataset.ui;document.documentElement.dataset.ui='day';$('pa').innerHTML=shortHTML()};
 addEventListener('beforeprint',fillPrint);addEventListener('afterprint',()=>{if(prevUI)document.documentElement.dataset.ui=prevUI;prevUI=null});
 
-$('from').onchange=drawSel;$('to').onchange=drawSel;
+$('from').onchange=()=>{const f=$('from'),t=$('to');if(f.value==='N')t.value='H';else if(t.value==='N'&&f.value!=='H')t.value=f.value==='A'?'H':'A';drawSel()};
+$('to').onchange=()=>{const f=$('from'),t=$('to');if(t.value==='N')f.value='H';else if(f.value==='N'&&t.value!=='H')f.value=t.value==='A'?'H':'A';drawSel()};
 $('sw').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;drawSel()};
 $('go').onclick=openRoute;
 const goHome=()=>{$('rt').style.display='none';$('sel').style.display='block';$('qz').hidden=true;drawSel();window.scrollTo(0,0)};
