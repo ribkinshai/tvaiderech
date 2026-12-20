@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root[data-ui=day]{color-scheme:light;--bg:#f4f2ed;--card:#fffdf9;--ink:#24282c;--mut:#6c7176;--line:#e2ddd3;--soft:#eeeae2;--acc:#2f6b6f;--accbg:#e3efee;--up:#d06a51;--dn:#4b7fbf;--fl:#c4beb2;--na:#ebe7df;--hat:#d6d0c4;--spd:#7560c4;--spdbg:#eeeafa;--bar:#bf5a31}
-:root[data-ui=night]{color-scheme:dark;--bg:#0f1418;--card:#171e24;--ink:#e8ecef;--mut:#93a0aa;--line:#26313a;--soft:#1e2830;--acc:#7cc6c1;--accbg:#18302f;--up:#ff8a70;--dn:#6db0ff;--fl:#56626c;--na:#1b242b;--hat:#2b363f;--spd:#b7a2ff;--spdbg:#262138;--bar:#ff9a6a}
+:root[data-ui=day]{--gr:#b8790f;color-scheme:light;--bg:#f4f2ed;--card:#fffdf9;--ink:#24282c;--mut:#6c7176;--line:#e2ddd3;--soft:#eeeae2;--acc:#2f6b6f;--accbg:#e3efee;--up:#d06a51;--dn:#4b7fbf;--fl:#c4beb2;--na:#ebe7df;--hat:#d6d0c4;--spd:#7560c4;--spdbg:#eeeafa;--bar:#bf5a31}
+:root[data-ui=night]{--gr:#f2b44f;color-scheme:dark;--bg:#0f1418;--card:#171e24;--ink:#e8ecef;--mut:#93a0aa;--line:#26313a;--soft:#1e2830;--acc:#7cc6c1;--accbg:#18302f;--up:#ff8a70;--dn:#6db0ff;--fl:#56626c;--na:#1b242b;--hat:#2b363f;--spd:#b7a2ff;--spdbg:#262138;--bar:#ff9a6a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
 h1,h2,h3{font-family:Rubik,Heebo,sans-serif;font-weight:600;margin:0}
@@ -143,6 +143,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .nt li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line);font-size:15px}
 .nt li.x{font-weight:600}
 .nb{flex:none;width:24px;height:24px;border-radius:8px;font-size:12px;font-weight:700;display:grid;place-items:center}
+.nb.g{background:var(--gr);color:var(--card)}.nb.e{background:var(--accbg);color:var(--acc);border:1.5px solid var(--acc)}.nt li.g{font-weight:600}
 .nb.x{background:var(--bar);color:var(--card)}.nb.s{background:var(--spdbg);color:var(--spd);border:1.5px solid var(--spd)}.nb.i{background:var(--soft);color:var(--mut);border:1.5px solid var(--mut)}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:42px;display:flex;align-items:center}
 .sg{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:14px}
@@ -197,11 +198,26 @@ auto:k=>k<=98.885?'A':'C',
 segs:[[1.8,2.6,'u'],[2.6,3.4,'d'],[3.4,4.6,'u'],[4.6,5.4,'d'],[5.4,6.1,'u'],[6.1,7.9,'d'],[7.9,9.6,'f'],[9.6,12.4,'u'],[12.4,13,'d'],[13,13.5,'u'],[13.5,15.2,'d'],[15.2,17.5,'u'],[17.5,18.8,'d'],[18.8,19.2,'u'],[19.2,19.7,'d'],[19.7,20.9,'f'],[20.9,21.4,'u'],[21.4,22.3,'d'],[22.3,26.2,'f'],[26.2,27.3,'u'],[27.3,27.7,'d'],[27.7,28.8,'f'],[28.8,29.8,'u'],[29.8,31,'d'],[31,32.2,'f'],[32.2,33.6,'d'],[33.6,34.6,'f'],[34.6,36,'u'],[36,36.8,'d'],[36.8,37.6,'u'],[37.6,38.9,'d'],[38.9,40.6,'u'],[40.6,42.2,'d'],[42.2,44.4,'u'],[44.4,48,'d'],[48,50,'u'],[50,51.2,'d'],[51.2,52.6,'f'],[52.6,55.7,'u'],[55.7,57.7,'d'],[57.7,59,'f'],[59,61,'d'],[61,62.3,'u'],[62.3,65,'d'],[65,66.3,'f'],[66.3,69.6,'u'],[69.6,71.6,'d'],[71.6,73,'f'],[73,74,'d'],[74,77.1,'u'],[77.1,78.6,'f'],[78.6,81.4,'?'],[81.4,93.4,'d'],[93.4,96.4,'u'],[96.4,97.6,'d'],[97.6,110,'u'],[110,111.1,'d'],[111.1,112.6,'u'],[112.6,117,'d'],[117,117.6,'u'],[117.6,119.2,'d'],[119.2,120,'u'],[120,123.6,'d'],[123.6,124.5,'u'],[124.5,125.8,'d'],[125.8,128.4,'u'],[128.4,130,'d']],
 st:[['חיפה מזרח (מגרש חיפה)',0.212,,'H'],['חיפה מרכז',1.422],['בת גלים',3.153],['חוף הכרמל',9.314],['החותרים',14.06],['עתלית',20.514],['דור',28.361],['זכרון יעקב',34.62],['בנימינה',41.134],['קיסריה – פרדס חנה',44.335],['צומת רמז',45.788],['חדרה מערב',52.138],['כפר ויתקין',58.411],['נתניה',65.85],['נתניה ספיר',70.26],['בית יהושע',72.334],['שפיים',77.781],['הרצלייה',84.068],['צומת תל ברוך',88.572],['ת"א אוניברסיטה',90.912],['ת"א סבידור',93.238],['ת"א השלום',94.556],['ת"א ההגנה',96.857],['צומת גנות',8.724,'B'],['כפר חב"ד',12.66,'B'],['לוד גני אביב',16.425,'B'],['לוד',110.6,,'L'],['באר יעקב',115.912],['רחובות',119.787],['צומת יבנה צפון',123.108],['צומת יבנה מזרח',126.619],['יבנה מזרח',127.982],['פיצול למסילה 31',130.584],['פלשת',0.926,'D'],['אשדוד מיון',6.74,'D','A']],
 notes:[[2.5,'x','מחסום אבו יוסף'],[2.8,'x','מחסום דולפין'],[18.8,'x','מחסום חותרים / עתלית'],[20.9,'x','מחסום הולכי רגל עתלית'],[29.7,'x','מחסום דור / זכרון'],[76.7,'x','מחסום בית יהושע / שפיים'],[81.4,'i','בקטע ק"מ 81.400 – 93.400 יש עליות וירידות קטנות, פחות משמעותיות לנסיעה'],[82.2,'x','מחסום שפיים / הרצלייה, מוגן ברדאר וסימנור מחסום'],[98.4,'x','מחסום ת"א ההגנה / בית הספר הישן'],[12.5,'x','מחסום כפר חב"ד','B'],[17.9,'x','מחסום גני אביב, בכניסה ללוד','B'],[110,'x','מחסום לוד'],[111.8,'x','מחסום לוד / באר יעקב'],[117.1,'x','מחסום באר יעקב / רחובות'],[119.2,'i','תחנת רחובות, מסילה 4 בצד צפון (ק"מ 119.200 – 119.312): 30 קמ"ש'],[127.8,'x','מחסום יבנה צפון / יבנה מזרח'],[0.6,'x','מחסום פלשת / אשדוד יובל','D'],[3.5,'x','מחסום אשדוד יובל, מוגן ברדאר','D']],
+rg:[[16.25,16.325,0.68,'s','A','חיפה – ת"א ההגנה'],[17.45,18.017,0.90,'n','A','ת"א ההגנה – חיפה'],[8.975,9,0.40,'s','B','ת"א ההגנה – צומת גנות'],[17.425,17.675,0.89,'s','B','צומת גנות – לוד'],[127.8,128.15,0.94,'s','C','לוד – פלשת'],[116.15,116.5,1.10,'n','C','פלשת – לוד'],[1.05,1.175,0.88,'s','D','פלשת – אשדוד מיון'],[5.258,5.4,1.10,'n','D','אשדוד מיון – פלשת']],
 speed:[[0,1.65,50,'b','A'],[1.65,3.35,60,'b','A'],[92.8,93.5,40,'b','A'],[93.75,93.9,40,'s','A'],[96.16,98.2,60,'b','A'],[109.856,111.35,60,'b','C'],[123,123.223,60,'s','C'],[130.584,130.851,60,'b','C'],[0,0.926,50,'b','D'],[0.926,1.255,40,'b','D'],[1.255,3.38,50,'s','D'],[3.38,5.108,40,'s','D'],[5.108,5.868,30,'s','D'],[5.868,6.74,20,'s','D'],[1.255,3.377,60,'n','D'],[3.377,5.108,40,'n','D'],[5.108,5.927,30,'n','D'],[5.927,6.74,20,'n','D']]},
-{id:'east',name:'דרך המסילה המזרחית',via:['קו החוף','צומת רמז','ראש העין דרום','לוד','רחובות'],ready:false},
+{id:'east',name:'דרך המסילה המזרחית',via:['קו החוף','צומת רמז','חדרה מזרח','ראש העין דרום','לוד','רחובות','מסילה 31'],ready:true,partial:'אין עדיין נתוני עליות וירידות מצומת רמז עד לוד',
+zones:[{id:'A',n:'קו החוף',f:0,t:45.788},{id:'E',n:'המסילה המזרחית',f:45.788,t:130.851},{id:'D',n:'מסילה 31',f:0,t:6.74}],
+auto:k=>k<=45.788?'A':'E',segs:[],
+st:[['חיפה מזרח (מגרש חיפה)',0.212,,'H'],['חיפה מרכז',1.422],['בת גלים',3.153],['חוף הכרמל',9.314],['החותרים',14.06],['עתלית',20.514],['דור',28.361],['זכרון יעקב',34.62],['בנימינה',41.134],['קיסריה – פרדס חנה',44.335],['צומת רמז',45.788],['חדרה מזרח',49.3],['אחיטוב',58.349],['טייבה',70.378],['טירה – כוכב יאיר',75.868],['אייל',77.78],['כפר סבא מזרח',80.45],['צומת חמד',86.55],['ראש העין צפון',89.528],['ראש העין דרום',91.351],['תעופה דרום',107.33],['לוד',110.6,,'L'],['באר יעקב',115.912],['רחובות',119.787],['צומת יבנה צפון',123.108],['צומת יבנה מזרח',126.619],['יבנה מזרח',127.982],['פיצול למסילה 31',130.584],['פלשת',0.926,'D'],['אשדוד מיון',6.74,'D','A']],
+notes:[[2.5,'x','מחסום אבו יוסף'],[2.8,'x','מחסום דולפין'],[18.8,'x','מחסום חותרים / עתלית'],[20.9,'x','מחסום הולכי רגל עתלית'],[29.7,'x','מחסום דור / זכרון'],
+[47.2,'e','מוקד כניסה לחדרה מזרח',,,'s'],[56.3,'e','מוקד כניסה לאחיטוב',,,'s'],[68.3,'e','מוקד כניסה לטייבה',,,'s'],[75.55,'e','מוקד כניסה לאייל',,,'s'],[84.9,'e','מוקד כניסה לצומת חמד',,,'s'],[87.35,'e','מוקד כניסה לראש העין צפון',,,'s'],
+[91.26,'e','מוקד כניסה לראש העין צפון',,,'n'],[88.0,'e','מוקד כניסה לצומת חמד',,,'n'],[79.85,'e','מוקד כניסה לאייל',,,'n'],[72.5,'e','מוקד כניסה לטייבה',,,'n'],[60.4,'e','מוקד כניסה לאחיטוב',,,'n'],[51.2,'e','מוקד כניסה לחדרה מזרח',,,'n'],
+[90.808,'i','מעבר למסילה בודדת באזור ראש העין צפון'],
+[101.507,'x','מחסום אוטומטי (מפגש 121)'],[104.75,'x','מחסום אוטומטי (מפגש 123ב)'],[107.479,'x','מחסום אוטומטי (מפגש 125)'],[110.234,'x','מחסום אוטומטי (מפגש 129)'],
+[111.8,'x','מחסום לוד / באר יעקב'],[117.1,'x','מחסום באר יעקב / רחובות'],[119.2,'i','תחנת רחובות, מסילה 4 בצד צפון (ק"מ 119.200 – 119.312): 30 קמ"ש'],[127.8,'x','מחסום יבנה צפון / יבנה מזרח'],[0.6,'x','מחסום פלשת / אשדוד יובל','D'],[3.5,'x','מחסום אשדוד יובל, מוגן ברדאר','D']],
+speed:[[0,1.65,50,'b','A'],[1.65,3.35,60,'b','A'],[48.2,50.2,60,'b','E'],[89.26,89.7,60,'n','E'],[89.7,90.095,20,'n','E'],[102,103,60,'b','E'],[107.45,111.35,60,'b','E'],[123,123.223,60,'s','E'],[130.584,130.851,60,'b','E'],[0,0.926,50,'b','D'],[0.926,1.255,40,'b','D'],[1.255,3.38,50,'s','D'],[3.38,5.108,40,'s','D'],[5.108,5.868,30,'s','D'],[5.868,6.74,20,'s','D'],[1.255,3.377,60,'n','D'],[3.377,5.108,40,'n','D'],[5.108,5.927,30,'n','D'],[5.927,6.74,20,'n','D']],
+rg:[[16.25,16.325,0.68,'s','A','חיפה – ת"א ההגנה'],[17.45,18.017,0.90,'n','A','ת"א ההגנה – חיפה'],[64.132,64.878,0.87,'s','E','צומת רמז – ראש העין דרום'],[46.581,47.455,1.11,'n','E','ראש העין דרום – צומת רמז'],[92.275,92.4,1.07,'s','E','ראש העין דרום – לוד'],[100.864,101.184,0.89,'n','E','לוד – ראש העין דרום'],[127.8,128.15,0.94,'s','E','לוד – פלשת'],[116.15,116.5,1.10,'n','E','פלשת – לוד'],[1.05,1.175,0.88,'s','D','פלשת – אשדוד מיון'],[5.258,5.4,1.10,'n','D','אשדוד מיון – פלשת']]},
 {id:'coast',name:'דרך קו החוף וראש העין דרום',via:['קו החוף','צומת תל ברוך','ראש העין דרום','לוד','רחובות'],ready:false}
 ];
 
+
+{const ay=ROUTES[0],ea=ROUTES[1];
+ea.segs=[...ay.segs.filter(x=>x[0]<45.788).map(x=>[x[0],Math.min(x[1],45.788),x[2]]),...ay.segs.filter(x=>x[0]>=109&&x[1]>110.6).map(x=>[Math.max(x[0],110.6),x[1],x[2]])];}
 const TL={u:'עלייה',u1:'עלייה מתונה',u2:'עלייה חזקה',d:'ירידה',d1:'ירידה מתונה',d2:'ירידה חזקה',f:'מישור','?':'אין נתון'};
 const SL={u:1,u1:.6,u2:1.6,d:-1,d1:-.6,d2:-1.6,f:0,'?':0};
 const FLIP={u:'d',u1:'d1',u2:'d2',d:'u',d1:'u1',d2:'u2',f:'f','?':'?'};
@@ -233,7 +249,8 @@ const full=[];let p=r.P[0].d;
 S.forEach(s=>{if(s.a>p+1e-6)full.push({a:p,b:s.a,t:'?',gap:1});full.push(s);p=s.b});
 const end=r.P.at(-1).d;if(end>p+1e-6)full.push({a:p,b:end,t:'?',gap:1});
 let e=0;full.forEach(s=>{s.e0=e;e+=SL[s.t]*Math.sqrt(s.b-s.a)*.8;s.e1=e});r.F=full;
-r.N=r.notes.map(n=>({k:n[0],kind:n[1],txt:n[2],d:r.D(n[0],n[3]),chk:!!n[4]}));
+r.N=r.notes.map(n=>({k:n[0],kind:n[1],txt:n[2],d:r.D(n[0],n[3]),chk:!!n[4],dir:n[5]}));
+r.G=(r.rg||[]).map(g=>({a:r.D(g[0],g[4]),b:r.D(g[1],g[4]),ka:g[0],kb:g[1],pc:g[2],dir:g[3],sec:g[5]}));
 r.V=r.speed.map(v=>({a:r.D(v[0],v[4]),b:r.D(v[1],v[4]),ka:v[0],kb:v[1],v:v[2],dir:v[3]}));
 }
 const kmLbl=(r,d)=>{const z=r.Z(d);return f3(z.f+(d-z.d0))};
@@ -249,10 +266,11 @@ P[0]={...P[0],n:o==='H'?'מגרש חיפה':P[0].n};P[P.length-1]={...P.at(-1),n
 const F=r.F.filter(s=>s.b>lo+1e-9&&s.a<hi-1e-9).map(s=>({...s,tt:dir>0?s.t:FLIP[s.t]}));
 const dk=dir>0?'s':'n';
 const V=r.V.filter(v=>(v.dir==='b'||v.dir===dk)&&v.b>lo&&v.a<hi);
-const N=r.N.filter(n=>inR(n.d));
+const N=r.N.filter(n=>inR(n.d)&&(!n.dir||n.dir===dk));
+const G=r.G.filter(g=>g.dir===dk&&g.b>lo&&g.a<hi);
 const sec=[];for(let i=0;i<P.length-1;i++)sec.push({a:P[i],b:P[i+1]});
 let R=2.4;sec.forEach(s=>{const c=clip(F,Math.min(s.a.d,s.b.d),Math.max(s.a.d,s.b.d)),es=c.flatMap(x=>[x.ea,x.eb]);if(es.length)R=Math.max(R,Math.max(...es)-Math.min(...es))});
-return{r,o,t,a,b,dir,lo,hi,len:hi-lo,P,F,V,N,sec,R,name:r.name};
+return{r,o,t,a,b,dir,lo,hi,len:hi-lo,P,F,V,N,G,sec,R,name:r.name,partial:r.partial};
 }
 const pos=(T,d)=>(d-T.a)*T.dir;
 
@@ -283,7 +301,7 @@ let fig='',tag='<span class="tag">נתונים בדרך</span>';
 if(x.ready){const tr=trip(ROUTES.find(r=>r.id===x.id),o,t),W=600,H=56,segs=clip(tr.F,tr.lo,tr.hi),es=segs.flatMap(s=>[s.ea,s.eb]),mn=Math.min(...es),mx=Math.max(...es);
 const X=d=>W-pos(tr,d)/tr.len*W,Y=e=>H-4-(e-mn)/((mx-mn)||1)*(H-10);
 fig=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${fix(HATCH('hatch')+curve(segs,X,Y,H,0))}</svg>`;
-tag=`<span class="tag">${Math.round(tr.len)} ק"מ · ${tr.sec.length} קטעים · ${tr.N.filter(n=>n.kind==='x').length} מחסומים</span>`}
+tag=`<span class="tag">${Math.round(tr.len)} ק"מ · ${tr.sec.length} קטעים · ${tr.N.filter(n=>n.kind==='x').length} מחסומים</span>`+(tr.partial&&tr.F.some(f=>f.tt==='?'&&f.b-f.a>5)?` <span class="tag" style="color:var(--bar)">נתוני שטח חלקיים</span>`:'')}
 return `<button class="rc" data-id="${x.id}" aria-pressed="${x.id===sel}" ${x.ready?'':'disabled'}><b>${esc(x.name)}</b><small>${x.via.map(esc).join(' ← ')}</small>${fig}${tag}</button>`}).join('');
 $('rcs').querySelectorAll('.rc').forEach(b=>b.onclick=()=>{sel=b.dataset.id;drawSel()});
 }
@@ -318,10 +336,13 @@ if(z.d0>lo+1e-6&&z.d0<hi-1e-6){const x=X(z.d0),nz=T.dir>0?z:r.zones[r.zones.inde
 g+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${bot}" stroke="var(--acc)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${x-5}" y="${top+30}" text-anchor="end" font-size="12" font-weight="500" fill="var(--acc)">מעבר ל${esc(nz.n)}</text>`}});
 [[a,sec.a.n,'end'],[b,sec.b.n,'start']].forEach(([d,n,an])=>{const x=X(d);g+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${bot}" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="${an==='end'?x-2:x+2}" y="${H-(c?4:10)}" text-anchor="${an}" font-size="${c?12:14}" font-weight="600" fill="var(--ink)">${esc(n)}</text>`});
 const atEnd=d=>Math.abs(d-b)<1e-6;
-const ns=[...T.N.filter(n=>n.d>=lo-1e-9&&n.d<=hi+1e-9&&!atEnd(n.d)).map(n=>({...n,p:n.d})),
+const gs=T.G.filter(q=>q.b>lo-1e-9&&q.a<hi+1e-9);
+gs.forEach(q=>{let x1=X(Math.max(q.a,lo)),x2=X(Math.min(q.b,hi));if(Math.abs(x1-x2)<10){const m=(x1+x2)/2;x1=m-5;x2=m+5}
+g+=`<rect x="${Math.min(x1,x2)}" y="${top-6}" width="${Math.abs(x1-x2)}" height="${bot-top+6}" fill="var(--gr)" opacity=".16"/><rect x="${Math.min(x1,x2)}" y="${bot-5}" width="${Math.abs(x1-x2)}" height="5" fill="var(--gr)"/>`});
+const ns=[...gs.map(q=>{const st=T.dir>0?q.a:q.b;return{kind:'g',p:Math.max(lo,Math.min(hi,st)),raw:1,txt:`שיפוע קובע <b>${q.pc.toFixed(2)}%</b> · ק"מ <span class="num">${f3(T.dir>0?q.ka:q.kb)}</span> עד <span class="num">${f3(T.dir>0?q.kb:q.ka)}</span>`}}),...T.N.filter(n=>n.d>=lo-1e-9&&n.d<=hi+1e-9&&!atEnd(n.d)).map(n=>({...n,p:n.d})),
 ...vs.map(v=>{const st=T.dir>0?v.a:v.b,p=st>=lo&&st<=hi&&!atEnd(st)?st:a;return{kind:'s',p,raw:1,txt:`הגבלת מהירות <b>${v.v}</b> קמ"ש · ק"מ <span class="num">${f3(T.dir>0?v.ka:v.kb)}</span> עד <span class="num">${f3(T.dir>0?v.kb:v.ka)}</span>`}})]
 .sort((x,y)=>pos(T,x.p)-pos(T,y.p));
-ns.forEach((n,i)=>{const x=X(n.p),y=c?top-8:top-14,cl=n.kind==='x'?'var(--bar)':n.kind==='s'?'var(--spd)':'var(--mut)';
+ns.forEach((n,i)=>{const x=X(n.p),y=c?top-8:top-14,cl=n.kind==='x'?'var(--bar)':n.kind==='s'?'var(--spd)':n.kind==='g'?'var(--gr)':n.kind==='e'?'var(--acc)':'var(--mut)';
 g+=`<line x1="${x}" x2="${x}" y1="${y+10}" y2="${bot}" stroke="${cl}" stroke-width="1" opacity=".45"/>`;
 g+=n.kind==='x'?`<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="6" fill="var(--bar)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--card)">${i+1}</text>`
 :`<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="6" fill="var(--card)" stroke="${cl}" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${cl}">${i+1}</text>`});
@@ -417,10 +438,11 @@ const items=[];
 [...S.up].sort((a,b)=>b.L-a.L).slice(0,3).forEach(x=>items.push({c:'var(--up)',t:'עלייה ארוכה',x:`${x.L.toFixed(1)} ק"מ · ${kmR(x.sa,x.sb)}`,d:T.dir>0?x.sa:x.sb}));
 [...S.dn].sort((a,b)=>b.L-a.L).slice(0,2).forEach(x=>items.push({c:'var(--dn)',t:'ירידה ארוכה',x:`${x.L.toFixed(1)} ק"מ · ${kmR(x.sa,x.sb)}`,d:T.dir>0?x.sa:x.sb}));
 [...S.spd].filter(v=>v.v<=40).sort((a,b)=>a.v-b.v).slice(0,3).forEach(v=>items.push({c:'var(--spd)',t:`${v.v} קמ"ש`,x:`הגבלה קבועה · ${kmR(Math.max(v.a,T.lo),Math.min(v.b,T.hi))}`,d:T.dir>0?Math.max(v.a,T.lo):Math.min(v.b,T.hi)}));
+T.G.forEach(q=>{const a=Math.max(q.a,T.lo),b=Math.min(q.b,T.hi);items.push({c:'var(--gr)',t:`שיפוע קובע ${q.pc.toFixed(2)}%`,x:`${esc(q.sec)} · ${kmR(a,b)}`,d:T.dir>0?a:b})});
 S.na.filter(x=>x.L>0.5).slice(0,2).forEach(x=>items.push({c:'var(--hat)',t:'אין נתון',x:`${kmR(x.sa,x.sb)}`,d:T.dir>0?x.sa:x.sb}));
 items.sort((a,b)=>pos(T,a.d)-pos(T,b.d));
 $('sum').innerHTML=`<div class="sg5"><div>אורך<b class="num">${Math.round(T.len)} ק"מ</b></div><div>עליות<b style="color:var(--up)">${tot(S.up)} ק"מ</b></div><div>ירידות<b style="color:var(--dn)">${tot(S.dn)} ק"מ</b></div><div>מחסומים<b>${S.bars.length}</b></div><div>הגבלות קבועות<b>${S.spd.length}</b></div></div>
-<h3>לשים לב במסלול</h3><ul class="key">${items.map((it,i)=>`<li><button data-d="${it.d}"><span class="tg" style="background:color-mix(in srgb,${it.c} 18%,transparent);color:${it.c}">${it.t}</span><span>${it.x}</span><span class="go-i">${esc(T.sec[secOf(it.d)].a.n)} ←</span></button></li>`).join('')}</ul>
+${T.partial?`<p style="margin:12px 0 0;font-size:14px;color:var(--bar)">${esc(T.partial)}.</p>`:''}<h3>לשים לב במסלול</h3><ul class="key">${items.map((it,i)=>`<li><button data-d="${it.d}"><span class="tg" style="background:color-mix(in srgb,${it.c} 18%,transparent);color:${it.c}">${it.t}</span><span>${it.x}</span><span class="go-i">${esc(T.sec[secOf(it.d)].a.n)} ←</span></button></li>`).join('')}</ul>
 <button class="qzb" id="qzb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><span><b>בחן את עצמך</b><small>שאלות קצרות על השטח וההגבלות במסלול</small></span><i aria-hidden="true">←</i></button>`;
 $('sum').querySelectorAll('.key button').forEach(b=>b.onclick=()=>{go(secOf(+b.dataset.d));$('card').scrollIntoView({behavior:'smooth',block:'start'})});
 $('qzb').onclick=()=>{const q=$('qz');q.hidden=!q.hidden;if(!q.hidden){QZ={n:0,ok:0};newQ();q.scrollIntoView({behavior:'smooth',block:'nearest'})}};
@@ -474,10 +496,12 @@ r.zones.forEach(z=>{const za=Math.max(lo,z.d0),zb=Math.min(hi,z.d0+z.t-z.f);if(z
 for(let km=Math.ceil(z.f+(za-z.d0)-1e-6);km<=Math.floor(z.f+(zb-z.d0)+1e-6);km++){const x=X(z.d0+km-z.f);g+=`<line x1="${x}" x2="${x}" y1="${bot}" y2="${bot+(km%5?4:7)}" stroke="#666"/>`;if(km%5===0)g+=`<text x="${x}" y="${bot+16}" text-anchor="middle" font-size="9.5" fill="#555">${km}</text>`}
 if(z.d0>lo+1e-6&&z.d0<hi-1e-6){const x=X(z.d0);g+=`<line x1="${x}" x2="${x}" y1="20" y2="${bot}" stroke="var(--acc)" stroke-width="1.3" stroke-dasharray="5 3"/>`}});
 T.P.filter(p=>p.d>=lo-1e-6&&p.d<=hi+1e-6).forEach((p,j)=>{const x=X(p.d);g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="#888" stroke-dasharray="2 3"/><text x="${Math.max(30,Math.min(W-30,x))}" y="${j%2?H-2:H-12}" text-anchor="middle" font-size="10" font-weight="600" fill="#222">${esc(p.n)}</text>`});
+T.G.filter(q=>q.b>lo&&q.a<hi).forEach(q=>{const x=X((Math.max(q.a,lo)+Math.min(q.b,hi))/2);g+=`<path d="M${x-6},${bot-1} L${x+6},${bot-1} L${x},${bot-11} Z" fill="var(--gr)"/>`});
 bars.filter(n=>n.d>=lo&&n.d<=hi).forEach(n=>{const x=X(n.d);g+=`<rect x="${x-7}" y="${top-8}" width="14" height="13" rx="3" fill="var(--bar)"/><text x="${x}" y="${top+2}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${bnum.get(n)}</text>`});
 h+=`<div class="sr"><div class="srh"><b>שורה ${k+1}</b><span>ק"מ מצטבר ${k*rowLen}–${Math.min(Math.round(T.len),(k+1)*rowLen)}</span></div><svg class="pp" viewBox="0 0 ${W} ${H}">${fix(g)}</svg></div>`}
 h+=`<div class="ptb"><div><h3>מחסומים</h3><table>${bars.map((n,i)=>`<tr><td><b>${i+1}</b></td><td>${esc(n.txt)}</td><td class="num">${f3(n.k)}</td></tr>`).join('')||'<tr><td>אין</td></tr>'}</table></div>
-<div><h3>הגבלות מהירות קבועות (מתחת ל־80)</h3><table>${S.spd.map(v=>`<tr><td><b>${v.v}</b> קמ"ש</td><td>ק"מ <span class="num">${f3(T.dir>0?v.ka:v.kb)}</span> עד <span class="num">${f3(T.dir>0?v.kb:v.ka)}</span></td></tr>`).join('')||'<tr><td>אין</td></tr>'}</table></div></div>`;
+<div><h3>שיפועים קובעים בכיוון הנסיעה (▲)</h3><table>${T.G.map(q=>`<tr><td><b>${q.pc.toFixed(2)}%</b></td><td>${esc(q.sec)}</td><td>ק"מ <span class="num">${f3(T.dir>0?q.ka:q.kb)}</span>–<span class="num">${f3(T.dir>0?q.kb:q.ka)}</span></td></tr>`).join('')||'<tr><td>אין</td></tr>'}</table>
+<h3 style="margin-top:3mm">הגבלות מהירות קבועות (מתחת ל־80)</h3><table>${S.spd.map(v=>`<tr><td><b>${v.v}</b> קמ"ש</td><td>ק"מ <span class="num">${f3(T.dir>0?v.ka:v.kb)}</span> עד <span class="num">${f3(T.dir>0?v.kb:v.ka)}</span></td></tr>`).join('')||'<tr><td>אין</td></tr>'}</table></div></div>`;
 return h;
 }
 
