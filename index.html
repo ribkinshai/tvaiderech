@@ -262,10 +262,10 @@ const kmLbl=(r,d)=>{const z=r.Z(d);return f3(z.f+(d-z.d0))};
 const eAt=(s,d)=>s.e0+(d-s.a)/(s.b-s.a)*(s.e1-s.e0);
 const clip=(F,lo,hi)=>F.filter(s=>s.b>lo+1e-9&&s.a<hi-1e-9).map(s=>{const sa=Math.max(s.a,lo),sb=Math.min(s.b,hi);return{...s,sa,sb,ea:eAt(s,sa),eb:eAt(s,sb)}}).sort((x,y)=>x.a-y.a);
 
-let GL=20;try{GL=+localStorage.getItem('gradient-gl')||20}catch(e){}
+const NARROW=()=>innerWidth<600;let GL=NARROW()?10:20;try{GL=+localStorage.getItem('gradient-gl2')||GL}catch(e){}
 function group(P,L){
 const sec=[];let s=0;
-for(let i=1;i<P.length;i++){if(Math.abs(P[i].d-P[s].d)>=L-1e-6||i===P.length-1){sec.push({a:P[s],b:P[i],mid:P.slice(s+1,i)});s=i}}
+for(let i=1;i<P.length;i++){if(Math.abs(P[i].d-P[s].d)>=L-1e-6||i-s-1>=(NARROW()?2:4)||i===P.length-1){sec.push({a:P[s],b:P[i],mid:P.slice(s+1,i)});s=i}}
 if(sec.length>1){const l=sec.at(-1);if(Math.abs(l.b.d-l.a.d)<L*0.35){const pv=sec[sec.length-2];sec.splice(-2,2,{a:pv.a,b:l.b,mid:[...pv.mid,pv.b,...l.mid]})}}
 return sec;
 }
@@ -438,7 +438,7 @@ fillPrint();try{window.print()}catch(e){$('msg').textContent='ההדפסה לא 
 setTimeout(()=>{if(prevUI){document.documentElement.dataset.ui=prevUI;prevUI=null}},800)}
 $('pr1').onclick=()=>doPrint('short');
 const syncGL=()=>document.querySelectorAll('#gl button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===GL));syncGL();
-document.querySelectorAll('#gl button').forEach(b=>b.onclick=()=>{const keep=T?T.sec[cur].a.d:null;GL=+b.dataset.l;try{localStorage.setItem('gradient-gl',GL)}catch(e){}
+document.querySelectorAll('#gl button').forEach(b=>b.onclick=()=>{const keep=T?T.sec[cur].a.d:null;GL=+b.dataset.l;try{localStorage.setItem('gradient-gl2',GL)}catch(e){}
 syncGL();if(!T)return;T.sec=group(T.P,GL);T.R=calcR(T.F,T.sec);$('ss').innerHTML=T.sec.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.a.n)} ← ${esc(s.b.n)}</option>`).join('');cur=keep==null?0:secOf(keep);drawCard()});
 
 let lw=0;const ro=new ResizeObserver(()=>{const w=$('card').clientWidth;if(w!==lw&&T&&$('rt').style.display!=='none'){lw=w;drawCard()}});ro.observe($('card'));
