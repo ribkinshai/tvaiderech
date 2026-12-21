@@ -98,7 +98,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 <div class="rcs" id="rcs"></div>
 <div id="err"></div>
 <button class="go" id="go">הצג מסלול</button>
-<div class="lgd"><span><i class="dot" style="background:var(--up2)"></i>עלייה חזקה</span><span><i class="dot" style="background:var(--up)"></i>עלייה</span><span><i class="dot" style="background:var(--up1)"></i>עלייה מתונה</span><span><i class="dot" style="background:var(--dn1)"></i>ירידה מתונה</span><span><i class="dot" style="background:var(--dn)"></i>ירידה</span><span><i class="dot" style="background:var(--dn2)"></i>ירידה חזקה</span><span><i class="dot" style="background:var(--fl)"></i>מישור</span><span><i class="dot" style="background:var(--hat)"></i>אין נתון</span></div>
+<div class="lgd"><span><i class="dot" style="background:var(--up2)"></i>עלייה חזקה</span><span><i class="dot" style="background:var(--up)"></i>עלייה מתונה</span><span><i class="dot" style="background:var(--dn)"></i>ירידה מתונה</span><span><i class="dot" style="background:var(--dn2)"></i>ירידה חזקה</span><span><i class="dot" style="background:var(--fl)"></i>מישור</span><span><i class="dot" style="background:var(--hat)"></i>אין נתון</span></div>
 </section>
 
 <style>
@@ -266,9 +266,9 @@ const S31=[[130,130.851,'u'],[0,1.255,'u',0,'D'],[1.255,6.74,'d',0,'D']];
 ea.segs=[...ay.segs.filter(x=>x[0]<45.788&&!x[4]).map(x=>[x[0],Math.min(x[1],45.788),x[2]]),...REMEZ_HDZ,...HDZ_RHN,...RHS_LOD,...south];
 co.segs=[...ay.segs.filter(x=>x[0]<88.572&&!x[4]).map(x=>[x[0],Math.min(x[1],88.572),x[2]]),...TB_RHS.map(x=>[x[0],x[1],x[2],x[3],'T']),...RHS_LOD,...south,...S31.slice(1)];ea.segs.push(...S31.slice(1));}
 const TL={u:'עלייה',u1:'עלייה מתונה',u2:'עלייה חזקה',d:'ירידה',d1:'ירידה מתונה',d2:'ירידה חזקה',f:'מישור','?':'אין נתון'};
-const SL={u:.8,u1:.3,u2:1.6,d:-.8,d1:-.3,d2:-1.6,f:0,'?':0};
+const SL={u:.6,u1:.6,u2:1.6,d:-.6,d1:-.6,d2:-1.6,f:0,'?':0};
 const FLIP={u:'d',u1:'d1',u2:'d2',d:'u',d1:'u1',d2:'u2',f:'f','?':'?'};
-const COL=t=>({u:'var(--up)',u1:'var(--up1)',u2:'var(--up2)',d:'var(--dn)',d1:'var(--dn1)',d2:'var(--dn2)',f:'var(--fl)'})[t]||'url(#hatch)';
+const COL=t=>({u:'var(--up)',u1:'var(--up)',u2:'var(--up2)',d:'var(--dn)',d1:'var(--dn)',d2:'var(--dn2)',f:'var(--fl)'})[t]||'url(#hatch)';
 const fix=g=>g.replace(/ (fill|stroke)="((?:var|url)\([^)]*\))"/g,' style="$1:$2"');
 const PLACE={H:'מגרש חיפה',A:'אשדוד מיון',L:'לוד',N:'נעמן'};
 const CAP=1.2;
@@ -286,7 +286,7 @@ let d=0;r.zones.forEach(z=>{z.d0=d;d+=z.t-z.f});r.len=d;
 r.D=(k,z)=>{const zz=r.zones.find(x=>x.id===(z||r.auto(k)));return zz.d0+(k-zz.f)};
 r.Z=d=>r.zones.find(z=>d>=z.d0-1e-9&&d<=z.d0+(z.t-z.f)+1e-9)||r.zones[r.zones.length-1];
 r.P=r.st.map(s=>({n:s[0],k:s[1],d:r.D(s[1],s[2]),key:s[3]}));
-const S=r.segs.map(s=>({a:r.D(s[0],s[4]),b:r.D(s[1],s[4]),t:s[2],ka:s[0],kb:s[1],ap:!!s[3]}));
+const S=r.segs.map(s=>({a:r.D(s[0],s[4]),b:r.D(s[1],s[4]),t:({u:'u1',d:'d1'})[s[2]]||s[2],ka:s[0],kb:s[1],ap:!!s[3]}));
 const full=[];let p=r.P[0].d;
 S.forEach(s=>{if(s.a>p+1e-6)full.push({a:p,b:s.a,t:'?',gap:1});full.push(s);p=s.b});
 const end=r.P.at(-1).d;if(end>p+1e-6)full.push({a:p,b:end,t:'?',gap:1});
@@ -518,7 +518,7 @@ function newQ(){
 const S=stats(),tr=S.segs.filter(x=>'udf'.includes(x.tt[0])&&x.L>=0.3&&!x.ap);
 let q;
 if(Math.random()<0.65||!S.spd.length){const x=rnd(tr),i=secOf((x.sa+x.sb)/2),sc=T.sec[i];
-q={i,txt:`בקטע <b>${esc(sc.a.n)} ← ${esc(sc.b.n)}</b>, ${kmR(x.sa,x.sb)}: מה תוואי הדרך?`,opts:['עלייה','ירידה','מישור'],ans:TL[x.tt[0]]}}
+q={i,txt:`בקטע <b>${esc(sc.a.n)} ← ${esc(sc.b.n)}</b>, ${kmR(x.sa,x.sb)}: מה תוואי הדרך?`,opts:['עלייה חזקה','עלייה מתונה','ירידה חזקה','ירידה מתונה','מישור'],ans:TL[x.tt]}}
 else{const inZ=Math.random()<0.7;let d,ans;
 if(inZ){const v=rnd(S.spd),a=Math.max(v.a,T.lo),b=Math.min(v.b,T.hi);d=a+(b-a)*(0.2+Math.random()*0.6);ans=`${Math.min(...T.V.filter(w=>d>=w.a&&d<=w.b).map(w=>w.v))} קמ"ש`}
 else{for(let t=0;t<30;t++){d=T.lo+Math.random()*T.len;if(!T.V.some(w=>d>=w.a&&d<=w.b))break}ans='אין הגבלה מתחת ל־80'}
@@ -543,7 +543,7 @@ const bars=S.bars,bnum=new Map(bars.map((n,i)=>[n,i+1]));
 const tot=a=>a.reduce((x,y)=>x+y.L,0).toFixed(1);
 let h=`<div class="ph"><h2>${esc(ttl())}</h2><p>${esc(T.name)} · ${Math.round(T.len)} ק"מ · ${T.sec.length} קטעים · <b>המערכת משמשת אך ורק לעזר. יש להסתמך על ספר המסלולים והשלוחות.</b></p></div>
 <div class="psum"><span>מחסומים <b>${bars.length}</b></span>
-<span><i class="dot" style="background:#d06a51;width:9px;height:9px"></i> עלייה</span><span><i class="dot" style="background:#4b7fbf;width:9px;height:9px"></i> ירידה</span><span><i class="dot" style="background:#c4beb2;width:9px;height:9px"></i> מישור</span></div>`;
+<span><i class="dot" style="background:#a8432c;width:9px;height:9px"></i> עלייה חזקה</span><span><i class="dot" style="background:#d06a51;width:9px;height:9px"></i> עלייה מתונה</span><span><i class="dot" style="background:#4b7fbf;width:9px;height:9px"></i> ירידה מתונה</span><span><i class="dot" style="background:#2c5a99;width:9px;height:9px"></i> ירידה חזקה</span><span><i class="dot" style="background:#c4beb2;width:9px;height:9px"></i> מישור</span></div>`;
 for(let k=0;k<rows;k++){
 const a=T.a+T.dir*k*rowLen,b=T.a+T.dir*Math.min(T.len,(k+1)*rowLen),lo=Math.min(a,b),hi=Math.max(a,b);
 const W=1000,H=126,pl=10,X=d=>W-pl-((d-a)*T.dir)/rowLen*(W-2*pl),top=30,bot=H-44;
